@@ -1,0 +1,1 @@
+var e;async function t(t){e??=fetch(`./registry.json`).then(e=>e.json()).then(e=>e.examplesJS).catch(t=>{throw e=void 0,t});let n=(await e)?.[t];if(!n)throw Error(`缺少 JS 示例 `+t);return n}export{t as exampleJS};
