@@ -1,5 +1,9 @@
 # SGO UI 版本记录
 
+## 0.1.0-alpha.4
+
+Link 的默认交互色与链接按钮统一。Text 的展开和收起使用文字按钮反馈，正文保持静态。组件页新增标题分隔线。
+
 ## 0.1.0-alpha.3
 
 补充 npm 包名、品牌关键词和安装说明，增加 npm 直达链接。
@@ -75,14 +79,14 @@ pnpm pack
 
 | 工具 | 安装到 Vue 3.5 项目 | 检查安装 |
 | --- | --- | --- |
-| npm | `npm install ./sgo-ui-0.1.0-alpha.3.tgz` | `npm exec -- sgo doctor` |
-| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.3.tgz` | `pnpm exec sgo doctor` |
-| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.3.tgz` | `yarn sgo doctor` |
+| npm | `npm install ./sgo-ui-0.1.0-alpha.4.tgz` | `npm exec -- sgo doctor` |
+| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.4.tgz` | `pnpm exec sgo doctor` |
+| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.4.tgz` | `yarn sgo doctor` |
 
 也可直接用 npx 从压缩包创建项目。把 `--pm npm` 换成 `--pm pnpm` 或 `--pm yarn` 可切换安装提示。进入新目录后用所选工具执行 `install` 和 `run dev`。安装依赖前请保留原路径下的压缩包。
 
 ```sh
-npx --yes --package=./sgo-ui-0.1.0-alpha.3.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.3.tgz --pm npm
+npx --yes --package=./sgo-ui-0.1.0-alpha.4.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz --pm npm
 ```
 
 将表中的 `doctor` 换成 `skills install codex` 或 `mcp` 即可安装 Skills 或启动 MCP。Yarn PnP 项目请在项目根目录通过 `yarn sgo mcp` 启动。
@@ -161,23 +165,23 @@ const message = useMessage()
 参考 Ant Design 的分层设计，SGO 使用 CSS 变量从基础色派生交互色、背景与边框，再通过组件变量覆盖。主色保留 #D96538，成功、警告、危险、信息基础色依次为 #52C41A、#FAAD14、#FF4D4F、#1677FF。暗色语义色混入 20% 白色。紧凑模式适用于高密度工具栏和数据页，可与明暗主题组合。按钮保留颜色过渡和加载旋转，加载图标出现时透明度为 0.65，无阴影和点击波纹。
 
 
-# SGO UI 0.1.0-alpha.3
+# SGO UI 0.1.0-alpha.4
 # SGO UI 开发工具
 
 ## 本地安装
 
-使用 Node 22.12+ 与 pnpm。在仓库执行 `pnpm install --frozen-lockfile`、`pnpm build`、`npm pack`。将生成的 tgz 通过 `pnpm add /绝对路径/sgo-ui-0.1.0-alpha.3.tgz` 安装到 Vue 3.5 项目。未公开发布时请使用本地包。
+使用 Node 22.12+ 与 pnpm。在仓库执行 `pnpm install --frozen-lockfile`、`pnpm build`、`npm pack`。将生成的 tgz 通过 `pnpm add /绝对路径/sgo-ui-0.1.0-alpha.4.tgz` 安装到 Vue 3.5 项目。未公开发布时请使用本地包。
 
 | 工具 | 安装到 Vue 3.5 项目 | 检查安装 |
 | --- | --- | --- |
-| npm | `npm install ./sgo-ui-0.1.0-alpha.3.tgz` | `npm exec -- sgo doctor` |
-| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.3.tgz` | `pnpm exec sgo doctor` |
-| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.3.tgz` | `yarn sgo doctor` |
+| npm | `npm install ./sgo-ui-0.1.0-alpha.4.tgz` | `npm exec -- sgo doctor` |
+| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.4.tgz` | `pnpm exec sgo doctor` |
+| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.4.tgz` | `yarn sgo doctor` |
 
 也可直接用 npx 从压缩包创建项目。把 `--pm npm` 换成 `--pm pnpm` 或 `--pm yarn` 可切换安装提示。进入新目录后用所选工具执行 `install` 和 `run dev`。安装依赖前请保留原路径下的压缩包。
 
 ```sh
-npx --yes --package=./sgo-ui-0.1.0-alpha.3.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.3.tgz --pm npm
+npx --yes --package=./sgo-ui-0.1.0-alpha.4.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz --pm npm
 ```
 
 将表中的 `doctor` 换成 `skills install codex` 或 `mcp` 即可安装 Skills 或启动 MCP。Yarn PnP 项目请在项目根目录通过 `yarn sgo mcp` 启动。
@@ -215,7 +219,7 @@ pnpm exec sgo import TreeSelect
 pnpm exec sgo init my-app Button Input
 ```
 
-init 在新目录生成独立 Vite 项目，已存在的目录会拒绝写入。未发布版本可在创建时运行 `pnpm exec sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.3.tgz`，避免首次安装查询 npm。进入项目后执行 `pnpm install`，再运行 `pnpm dev` 或 `pnpm build`。doctor 检查版本、Vue 解析、组件入口和示例引用。
+init 在新目录生成独立 Vite 项目，已存在的目录会拒绝写入。未发布版本可在创建时运行 `pnpm exec sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz`，避免首次安装查询 npm。进入项目后执行 `pnpm install`，再运行 `pnpm dev` 或 `pnpm build`。doctor 检查版本、Vue 解析、组件入口和示例引用。
 
 ## 开发助手
 
@@ -289,9 +293,9 @@ usage 统计 Vue 单文件组件模板里静态出现的组件标签和属性。
 在终端执行 `sgo init`，依次填写项目目录、开发语言、包管理器与按需组件。可输入选项编号或缩写，回车接受默认值。向导默认 TypeScript，非交互脚本未指定语言时沿用 JavaScript。使用本地包时保留 --tarball 参数。
 
 ```sh
-sgo init --interactive --tarball ./sgo-ui-0.1.0-alpha.3.tgz
-sgo init dashboard Button Input --lang ts --pm pnpm --tarball ./sgo-ui-0.1.0-alpha.3.tgz
-sgo init portal Button --lang js --pm npm --tarball ./sgo-ui-0.1.0-alpha.3.tgz
+sgo init --interactive --tarball ./sgo-ui-0.1.0-alpha.4.tgz
+sgo init dashboard Button Input --lang ts --pm pnpm --tarball ./sgo-ui-0.1.0-alpha.4.tgz
+sgo init portal Button --lang js --pm npm --tarball ./sgo-ui-0.1.0-alpha.4.tgz
 sgo example button/Sizes --lang js
 ```
 
@@ -5168,7 +5172,7 @@ const access = [{label:'仅自己',value:'private'},{label:'团队',value:'team'
 
 SGO UI is an MIT-licensed Vue 3.5 component library maintained by 拾麦品牌管理有限公司. Install the preview with `npm install sgo-ui@alpha`, `pnpm add sgo-ui@alpha` or `yarn add sgo-ui@alpha`. See [CLI and MCP](tooling.md).
 
-With the archive in your Vue project, use `npm install ./sgo-ui-0.1.0-alpha.3.tgz`, `pnpm add ./sgo-ui-0.1.0-alpha.3.tgz` or `yarn add file:./sgo-ui-0.1.0-alpha.3.tgz`. Run `npm exec -- sgo doctor`, `pnpm exec sgo doctor` or `yarn sgo doctor`. To try the CLI without installing it in your project, run `npx --yes --package=./sgo-ui-0.1.0-alpha.3.tgz sgo --help`.
+With the archive in your Vue project, use `npm install ./sgo-ui-0.1.0-alpha.4.tgz`, `pnpm add ./sgo-ui-0.1.0-alpha.4.tgz` or `yarn add file:./sgo-ui-0.1.0-alpha.4.tgz`. Run `npm exec -- sgo doctor`, `pnpm exec sgo doctor` or `yarn sgo doctor`. To try the CLI without installing it in your project, run `npx --yes --package=./sgo-ui-0.1.0-alpha.4.tgz sgo --help`.
 
 ## Try the examples
 
@@ -5193,7 +5197,7 @@ pnpm pack
 In a Vue 3.5 application, install the archive using the path printed by pnpm. The example assumes the library and application are sibling directories.
 
 ```sh
-pnpm add ../sgo-ui/sgo-ui-0.1.0-alpha.3.tgz
+pnpm add ../sgo-ui/sgo-ui-0.1.0-alpha.4.tgz
 ```
 
 ## Build a form
@@ -10802,18 +10806,18 @@ orientation 优先于 direction，variant 可选 filled、outlined。titleSpan �
 
 ## 本地安装
 
-使用 Node 22.12+ 与 pnpm。在仓库执行 `pnpm install --frozen-lockfile`、`pnpm build`、`npm pack`。将生成的 tgz 通过 `pnpm add /绝对路径/sgo-ui-0.1.0-alpha.3.tgz` 安装到 Vue 3.5 项目。未公开发布时请使用本地包。
+使用 Node 22.12+ 与 pnpm。在仓库执行 `pnpm install --frozen-lockfile`、`pnpm build`、`npm pack`。将生成的 tgz 通过 `pnpm add /绝对路径/sgo-ui-0.1.0-alpha.4.tgz` 安装到 Vue 3.5 项目。未公开发布时请使用本地包。
 
 | 工具 | 安装到 Vue 3.5 项目 | 检查安装 |
 | --- | --- | --- |
-| npm | `npm install ./sgo-ui-0.1.0-alpha.3.tgz` | `npm exec -- sgo doctor` |
-| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.3.tgz` | `pnpm exec sgo doctor` |
-| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.3.tgz` | `yarn sgo doctor` |
+| npm | `npm install ./sgo-ui-0.1.0-alpha.4.tgz` | `npm exec -- sgo doctor` |
+| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.4.tgz` | `pnpm exec sgo doctor` |
+| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.4.tgz` | `yarn sgo doctor` |
 
 也可直接用 npx 从压缩包创建项目。把 `--pm npm` 换成 `--pm pnpm` 或 `--pm yarn` 可切换安装提示。进入新目录后用所选工具执行 `install` 和 `run dev`。安装依赖前请保留原路径下的压缩包。
 
 ```sh
-npx --yes --package=./sgo-ui-0.1.0-alpha.3.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.3.tgz --pm npm
+npx --yes --package=./sgo-ui-0.1.0-alpha.4.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz --pm npm
 ```
 
 将表中的 `doctor` 换成 `skills install codex` 或 `mcp` 即可安装 Skills 或启动 MCP。Yarn PnP 项目请在项目根目录通过 `yarn sgo mcp` 启动。
@@ -10851,7 +10855,7 @@ pnpm exec sgo import TreeSelect
 pnpm exec sgo init my-app Button Input
 ```
 
-init 在新目录生成独立 Vite 项目，已存在的目录会拒绝写入。未发布版本可在创建时运行 `pnpm exec sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.3.tgz`，避免首次安装查询 npm。进入项目后执行 `pnpm install`，再运行 `pnpm dev` 或 `pnpm build`。doctor 检查版本、Vue 解析、组件入口和示例引用。
+init 在新目录生成独立 Vite 项目，已存在的目录会拒绝写入。未发布版本可在创建时运行 `pnpm exec sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz`，避免首次安装查询 npm。进入项目后执行 `pnpm install`，再运行 `pnpm dev` 或 `pnpm build`。doctor 检查版本、Vue 解析、组件入口和示例引用。
 
 ## 开发助手
 
@@ -10925,9 +10929,9 @@ usage 统计 Vue 单文件组件模板里静态出现的组件标签和属性。
 在终端执行 `sgo init`，依次填写项目目录、开发语言、包管理器与按需组件。可输入选项编号或缩写，回车接受默认值。向导默认 TypeScript，非交互脚本未指定语言时沿用 JavaScript。使用本地包时保留 --tarball 参数。
 
 ```sh
-sgo init --interactive --tarball ./sgo-ui-0.1.0-alpha.3.tgz
-sgo init dashboard Button Input --lang ts --pm pnpm --tarball ./sgo-ui-0.1.0-alpha.3.tgz
-sgo init portal Button --lang js --pm npm --tarball ./sgo-ui-0.1.0-alpha.3.tgz
+sgo init --interactive --tarball ./sgo-ui-0.1.0-alpha.4.tgz
+sgo init dashboard Button Input --lang ts --pm pnpm --tarball ./sgo-ui-0.1.0-alpha.4.tgz
+sgo init portal Button --lang js --pm npm --tarball ./sgo-ui-0.1.0-alpha.4.tgz
 sgo example button/Sizes --lang js
 ```
 
