@@ -1,20 +1,20 @@
-# SGO UI 0.1.0-alpha.4
+# SGO UI 0.1.0-alpha.5
 # SGO UI 开发工具
 
 ## 本地安装
 
-使用 Node 22.12+ 与 pnpm。在仓库执行 `pnpm install --frozen-lockfile`、`pnpm build`、`npm pack`。将生成的 tgz 通过 `pnpm add /绝对路径/sgo-ui-0.1.0-alpha.4.tgz` 安装到 Vue 3.5 项目。未公开发布时请使用本地包。
+使用 Node 22.12+ 与 pnpm。在仓库执行 `pnpm install --frozen-lockfile`、`pnpm build`、`npm pack`。将生成的 tgz 通过 `pnpm add /绝对路径/sgo-ui-0.1.0-alpha.5.tgz` 安装到 Vue 3.5 项目。未公开发布时请使用本地包。
 
 | 工具 | 安装到 Vue 3.5 项目 | 检查安装 |
 | --- | --- | --- |
-| npm | `npm install ./sgo-ui-0.1.0-alpha.4.tgz` | `npm exec -- sgo doctor` |
-| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.4.tgz` | `pnpm exec sgo doctor` |
-| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.4.tgz` | `yarn sgo doctor` |
+| npm | `npm install ./sgo-ui-0.1.0-alpha.5.tgz` | `npm exec -- sgo doctor` |
+| pnpm | `pnpm add ./sgo-ui-0.1.0-alpha.5.tgz` | `pnpm exec sgo doctor` |
+| Yarn | `yarn add file:./sgo-ui-0.1.0-alpha.5.tgz` | `yarn sgo doctor` |
 
 也可直接用 npx 从压缩包创建项目。把 `--pm npm` 换成 `--pm pnpm` 或 `--pm yarn` 可切换安装提示。进入新目录后用所选工具执行 `install` 和 `run dev`。安装依赖前请保留原路径下的压缩包。
 
 ```sh
-npx --yes --package=./sgo-ui-0.1.0-alpha.4.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz --pm npm
+npx --yes --package=./sgo-ui-0.1.0-alpha.5.tgz sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.5.tgz --pm npm
 ```
 
 将表中的 `doctor` 换成 `skills install codex` 或 `mcp` 即可安装 Skills 或启动 MCP。Yarn PnP 项目请在项目根目录通过 `yarn sgo mcp` 启动。
@@ -52,7 +52,7 @@ pnpm exec sgo import TreeSelect
 pnpm exec sgo init my-app Button Input
 ```
 
-init 在新目录生成独立 Vite 项目，已存在的目录会拒绝写入。未发布版本可在创建时运行 `pnpm exec sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.4.tgz`，避免首次安装查询 npm。进入项目后执行 `pnpm install`，再运行 `pnpm dev` 或 `pnpm build`。doctor 检查版本、Vue 解析、组件入口和示例引用。
+init 在新目录生成独立 Vite 项目，已存在的目录会拒绝写入。未发布版本可在创建时运行 `pnpm exec sgo init my-app Button --tarball ./sgo-ui-0.1.0-alpha.5.tgz`，避免首次安装查询 npm。进入项目后执行 `pnpm install`，再运行 `pnpm dev` 或 `pnpm build`。doctor 检查版本、Vue 解析、组件入口和示例引用。
 
 ## 开发助手
 
@@ -100,7 +100,7 @@ pnpm exec sgo skills install cursor
 | TRAE | `trae` | `.trae/skills` |
 | Qwen Code | `qwen` | `.qwen/skills` |
 
-可在目标名称后指定目录。重新加载客户端后，使用 sgo-ui 开发页面、查询 API 与设计变量，或用 sgo-migrate 审查升级问题。两套指引也通过 MCP prompts/list 与 prompts/get 提供。推理、文件编辑及模型费用由使用者选择的客户端管理。
+可在目标名称后指定目录。重新加载客户端后，使用 sgo-ui 开发页面、查询 API 与设计变量，或用 sgo-migrate 审查升级问题。用 sgo-page 生成和验证业务页面。三套指引也通过 MCP prompts/list 与 prompts/get 提供。推理、文件编辑及模型费用由使用者选择的客户端管理。
 
 ## 离线查询与项目分析
 
@@ -126,13 +126,46 @@ usage 统计 Vue 单文件组件模板里静态出现的组件标签和属性。
 在终端执行 `sgo init`，依次填写项目目录、开发语言、包管理器与按需组件。可输入选项编号或缩写，回车接受默认值。向导默认 TypeScript，非交互脚本未指定语言时沿用 JavaScript。使用本地包时保留 --tarball 参数。
 
 ```sh
-sgo init --interactive --tarball ./sgo-ui-0.1.0-alpha.4.tgz
-sgo init dashboard Button Input --lang ts --pm pnpm --tarball ./sgo-ui-0.1.0-alpha.4.tgz
-sgo init portal Button --lang js --pm npm --tarball ./sgo-ui-0.1.0-alpha.4.tgz
+sgo init --interactive --tarball ./sgo-ui-0.1.0-alpha.5.tgz
+sgo init dashboard Button Input --lang ts --pm pnpm --tarball ./sgo-ui-0.1.0-alpha.5.tgz
+sgo init portal Button --lang js --pm npm --tarball ./sgo-ui-0.1.0-alpha.5.tgz
 sgo example button/Sizes --lang js
 ```
 
-进入生成的目录后安装依赖并运行 dev。TS 模板附带 tsconfig.json，build 会先执行 vue-tsc。示例卡片的 TS / JS 按钮组同步控制查看、编辑、预览与复制，两份草稿互相独立，编辑器在新标签页打开，重置只影响当前语言，刷新后草稿清空。GitHub 编辑始终指向原始 Vue 文件。
+进入生成的目录后安装依赖并运行 dev。TS 模板附带 tsconfig.json，build 会先执行 vue-tsc。示例卡片的 TS / JS 按钮组同步控制查看、编辑、预览与复制，两份草稿互相独立，编辑器在新标签页打开，重置只影响当前语言，刷新后草稿清空。仅配置公开源码地址后才显示 GitHub 编辑入口。
+
+## 按业务用途检索与升级检查
+
+先用 `pnpm list sgo-ui` 核实版本。客户端可调用 MCP 的 recommend（query 和可选 limit）、semantic（可选 query）和 changelog（from 与 to）。命令行等价用法如下。
+
+```sh
+pnpm exec sgo recommend "查询列表" --limit 4
+pnpm exec sgo semantic Button
+pnpm exec sgo changelog --from 0.1.0-alpha.3 --to 0.1.0-alpha.4
+```
+
+推荐按组件名和预设用途词命中数排序，返回命中词和示例标识，支持 1 到 10 项。无匹配时改用 search 查询属性或名称。离线可读包内 public/ai/search-index.json。在线从文档站根目录读取 ai/search-index.json，按相对于站点根目录的 detailPath 读取单组件 Markdown。结构来自静态 Vue 模板，未展开子组件，内部类名不保证跨版本稳定。
+
+升级记录不含起始版本，包含目标版本。apiChanges 按组件、公开类型和导出清单比较两端摘要，空数组表示清单一致，null 表示缺少历史记录。摘要包含注释，不能据此判断破坏性变化或运行时行为。维护者用 `node scripts/api-snapshot.mjs 版本 dist/api.json` 记录发布清单。
+
+## 从业务示例创建项目
+
+先运行 `pnpm exec sgo scene` 浏览场景。支持 list（分页查询）、permissions（权限树）、remote（模拟远程搜索）、edit（编辑抽屉）、form（项目表单）、locale（语言切换）和 virtual（万行表格）。MCP 的 scene 工具接受可选的 query 场景标识。
+
+```sh
+pnpm exec sgo scene list
+pnpm exec sgo recommend "部门权限 批量 分页" --exclude Switch --limit 4
+pnpm exec sgo init my-list --scene list --skills codex --lang ts --pm pnpm
+cd my-list
+pnpm install
+pnpm run dev
+```
+
+场景模板复用库内示例，使用完整样式入口和本地数据。接入业务前按生成目录的 README 调整数据源和权限。将 ts 换成 js 可生成 JavaScript。已有项目用 skills install 安装指引，无需重新初始化。省略 --skills 可单独创建页面，--scene 与手动组件列表互斥。
+
+recommend 优先匹配名称和用途，再补充相关场景的配套组件。--exclude 可重复传入组件名、用途词或场景 ID，MCP 使用 exclude 字符串数组。排除场景将过滤所有参与该场景的候选，示例仍保留完整源代码。轻量索引的字段定义见站点 ai/search-index.schema.json。
+
+semantic 的 bindings 和 condition 用于定位无障碍属性、浮层目标与条件渲染表达式。表达式仅供参考，动态值需在目标页面验证。版本差异 fields 返回属性、事件、插槽和公开成员的增删改与风险提示。字段值为 null 表示没有可比较的两端详情。重命名、默认值和实际行为需结合迁移说明复核。
 
 # SGO UI 业务项目选型规范
 

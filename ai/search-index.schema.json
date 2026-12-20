@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","required":["version","components"],
+  "properties":{
+    "version":{"type":"string"},
+    "components":{"type":"array","items":{
+      "type":"object","required":["name","label","description","tasks","scenes","detailPath"],
+      "properties":{
+        "name":{"type":"string","pattern":"^Sgo[A-Z]"},
+        "label":{"type":"string"},"description":{"type":"string"},
+        "tasks":{"type":"array","items":{"type":"string"}},
+        "scenes":{"type":"array","items":{"type":"string"}},
+        "detailPath":{"type":"string","pattern":"^components/[a-z0-9-]+[.]md$"}
+      }
+    }}
+  }
+}

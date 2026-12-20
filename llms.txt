@@ -1,4 +1,4 @@
-# SGO UI 0.1.0-alpha.4
+# SGO UI 0.1.0-alpha.5
 
 > Vue 3.5 · TypeScript · 拾麦品牌管理有限公司 · MIT
 
@@ -8,69 +8,70 @@
 - [完整文档与示例](./llms-full.txt)
 - [组件清单](./registry.json)
 
-- SgoAffix — 在滚动时固定工具栏，回到原位置后恢复文档流。
-- SgoAnchor — 按章节定位长页面，链接目标需有稳定且唯一的 id。
-- SgoAutocomplete — 为自由输入提供可选建议。
-- SgoBackTop — 返回当前滚动容器顶部，嵌套滚动时指定实际容器。
-- SgoBorderBeam — 为内容叠加可见水印，访问权限仍由业务系统控制。
-- SgoBreadcrumb — 展示当前位置，最后一项标记为当前页。
-- SgoButton — 执行命令或提交表单。导航请使用 SgoLink。
-- SgoCard — 将同一对象的内容组成卡片，标题可省略。
-- SgoCascader — 逐级选择有路径关系的数据，例如省市区。
-- SgoCheckbox — 表达独立勾选状态，如同意条款。
-- SgoCheckboxGroup — 多选少量可见选项，绑定选中值数组。
-- SgoCol — 在 SgoRow 内配置列宽、偏移和响应式布局。
-- SgoCollapse — 折叠面板用于逐项查看详情。
-- SgoConfigProvider — 为子树提供主题、语言与控件尺寸，局部配置优先。
-- SgoCountUp — 为数值变化添加过渡动画，完整指标展示用 SgoStatistic。
-- SgoDatePicker — 选择本地日期，绑定 YYYY-MM-DD 字符串，清空为 null。
-- SgoDateTimePicker — 选择本地日期时间，默认包含秒，不自动转换时区。
-- SgoDescriptions — 展示一条记录的字段，窄容器内自动改成单列。
-- SgoDialog — 在当前任务上方显示自定义内容或表单，简单确认用 SgoMessageBox。
-- SgoDivider — 分隔同一页面中的内容或操作区域。
-- SgoDrawer — 从屏幕边缘展开详情或编辑区，保留列表上下文。
-- SgoDropdown — 收纳次要操作命令，表单选值使用 SgoSelect。
-- SgoEmpty — 说明查询成功但没有数据的状态，加载失败需提供错误反馈。
-- SgoForm — 管理字段模型、校验和重置，与 SgoFormItem 配套。
-- SgoFormItem — 关联字段标签、校验规则和控件下方的错误信息。
-- SgoIcon — 统一 SVG 图标尺寸、颜色、旋转与无障碍名称。
-- SgoImage — 展示图片及其加载、失败状态。
-- SgoImageCropper — 在浏览器内裁剪和导出图片。
-- SgoImagePreview — 查看原图与切换图集。
-- SgoInfiniteScroll — 接近列表边界时请求下一批数据，调用方维护加载和结束状态。
-- SgoInput — 输入文本、手机号和保留前导零的编号。数值步进用 SgoInputNumber。
-- SgoInputNumber — 输入可计算的数量，支持步长和上下限。
-- SgoLink — 原生链接，保留浏览器导航、打开新标签页和下载行为。
-- SgoLoading — 为异步区域显示加载遮罩，服务句柄在请求结束后关闭。
-- SgoMarquee — 按方向和速度自动滚动内容，重要信息应有静态阅读途径。
-- SgoMasonry — 为内容叠加可见水印，访问权限仍由业务系统控制。
-- SgoMenu — 在模块之间切换。方向键跳过禁用项，Esc 返回父级。
-- SgoPagination — 按页浏览结果集，筛选条件变化时由调用方重置页码。
-- SgoProgress — 只读展示任务完成比例，用户调整数值用 SgoSlider。
-- SgoQRCode — 为内容叠加可见水印，访问权限仍由业务系统控制。
-- SgoRadio — 表示单个互斥选项，多项共享值时配合 SgoRadioGroup。
-- SgoRadioGroup — 在少量可见选项中选择一个值。
-- SgoRate — 选择或展示评分，适合满意度评价。
-- SgoRow — 组织栅格行并控制列间距，配合 SgoCol 使用。
-- SgoScrollbar — 为滚动容器提供细滚动条与定位能力，需约束滚动区域尺寸。
-- SgoSegmented — 切换少量互斥模式，例如日、周、月视图。
-- SgoSelect — 从平铺或分组选项中单选、多选或搜索。
-- SgoSlider — 在给定范围内拖动选择数值，精确录入可配合 SgoInputNumber。
-- SgoSpace — 设置同一行或列中元素的间距、对齐和换行。
-- SgoSpaceCompact — 将相邻的输入、选择和命令控件拼接为紧凑组合。
-- SgoStatistic — 展示指标数值、单位与格式，单纯数字过渡用 SgoCountUp。
-- SgoSteps — 展示有序流程的当前进度，步骤由业务状态推进。
-- SgoSwitch — 切换即时生效的二元设置，异步失败时恢复原值。
-- SgoTable — 按列展示、筛选和选择结构化记录。
-- SgoTabs — 在同级内容面板之间切换，流程进度用 SgoSteps。
-- SgoTag — 标识对象状态或已选条件，颜色应配合文字。
-- SgoText — 非交互文本，支持语义标签、排版和多行截断。
-- SgoTimeline — 按时间顺序展示历史事件，支持组合 SgoTimelineItem。
-- SgoTimelineItem — 表示时间线中的一个事件，配合 SgoTimeline 使用。
-- SgoTimePicker — 选择时分秒，默认绑定 HH:mm:ss，清空为 null。
-- SgoTooltip — 为触发元素补充短说明，图标按钮仍需可访问名称。
-- SgoTree — 常驻展示和操作层级节点，表单下拉选择用 SgoTreeSelect。
-- SgoTreeSelect — 在下拉树中选取节点，明确父节点是否可选。
-- SgoUpload — 管理文件选择、上传与取消。
-- SgoVirtualScroll — 仅渲染可见窗口附近的条目，适合已加载的大列表。
-- SgoWatermark — 为内容叠加可见水印，访问权限仍由业务系统控制。
+- [轻量检索](./ai/search-index.json)
+- [SgoAffix](./components/affix.md) — 在滚动时固定工具栏，回到原位置后恢复文档流。
+- [SgoAnchor](./components/anchor.md) — 按章节定位长页面，链接目标需有稳定且唯一的 id。
+- [SgoAutocomplete](./components/autocomplete.md) — 为自由输入提供可选建议。
+- [SgoBackTop](./components/back-top.md) — 返回当前滚动容器顶部，嵌套滚动时指定实际容器。
+- [SgoBorderBeam](./components/border-beam.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。
+- [SgoBreadcrumb](./components/breadcrumb.md) — 展示当前位置，最后一项标记为当前页。
+- [SgoButton](./components/button.md) — 执行命令或提交表单。导航请使用 SgoLink。
+- [SgoCard](./components/card.md) — 将同一对象的内容组成卡片，标题可省略。
+- [SgoCascader](./components/cascader.md) — 逐级选择有路径关系的数据，例如省市区。
+- [SgoCheckbox](./components/checkbox.md) — 表达独立勾选状态，如同意条款。
+- [SgoCheckboxGroup](./components/checkbox-group.md) — 多选少量可见选项，绑定选中值数组。
+- [SgoCol](./components/col.md) — 在 SgoRow 内配置列宽、偏移和响应式布局。
+- [SgoCollapse](./components/collapse.md) — 折叠面板用于逐项查看详情。
+- [SgoConfigProvider](./components/config-provider.md) — 为子树提供主题、语言与控件尺寸，局部配置优先。
+- [SgoCountUp](./components/count-up.md) — 为数值变化添加过渡动画，完整指标展示用 SgoStatistic。
+- [SgoDatePicker](./components/date-picker.md) — 选择本地日期，绑定 YYYY-MM-DD 字符串，清空为 null。
+- [SgoDateTimePicker](./components/date-time-picker.md) — 选择本地日期时间，默认包含秒，不自动转换时区。
+- [SgoDescriptions](./components/descriptions.md) — 展示一条记录的字段，窄容器内自动改成单列。
+- [SgoDialog](./components/dialog.md) — 在当前任务上方显示自定义内容或表单，简单确认用 SgoMessageBox。
+- [SgoDivider](./components/divider.md) — 分隔同一页面中的内容或操作区域。
+- [SgoDrawer](./components/drawer.md) — 从屏幕边缘展开详情或编辑区，保留列表上下文。
+- [SgoDropdown](./components/dropdown.md) — 收纳次要操作命令，表单选值使用 SgoSelect。
+- [SgoEmpty](./components/empty.md) — 说明查询成功但没有数据的状态，加载失败需提供错误反馈。
+- [SgoForm](./components/form.md) — 管理字段模型、校验和重置，与 SgoFormItem 配套。
+- [SgoFormItem](./components/form-item.md) — 关联字段标签、校验规则和控件下方的错误信息。
+- [SgoIcon](./components/icon.md) — 统一 SVG 图标尺寸、颜色、旋转与无障碍名称。
+- [SgoImage](./components/image.md) — 展示图片及其加载、失败状态。
+- [SgoImageCropper](./components/image-cropper.md) — 在浏览器内裁剪和导出图片。
+- [SgoImagePreview](./components/image-preview.md) — 查看原图与切换图集。
+- [SgoInfiniteScroll](./components/infinite-scroll.md) — 接近列表边界时请求下一批数据，调用方维护加载和结束状态。
+- [SgoInput](./components/input.md) — 输入文本、手机号和保留前导零的编号。数值步进用 SgoInputNumber。
+- [SgoInputNumber](./components/input-number.md) — 输入可计算的数量，支持步长和上下限。
+- [SgoLink](./components/link.md) — 原生链接，保留浏览器导航、打开新标签页和下载行为。
+- [SgoLoading](./components/loading.md) — 为异步区域显示加载遮罩，服务句柄在请求结束后关闭。
+- [SgoMarquee](./components/marquee.md) — 按方向和速度自动滚动内容，重要信息应有静态阅读途径。
+- [SgoMasonry](./components/masonry.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。
+- [SgoMenu](./components/menu.md) — 在模块之间切换。方向键跳过禁用项，Esc 返回父级。
+- [SgoPagination](./components/pagination.md) — 按页浏览结果集，筛选条件变化时由调用方重置页码。
+- [SgoProgress](./components/progress.md) — 只读展示任务完成比例，用户调整数值用 SgoSlider。
+- [SgoQRCode](./components/qr-code.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。
+- [SgoRadio](./components/radio.md) — 表示单个互斥选项，多项共享值时配合 SgoRadioGroup。
+- [SgoRadioGroup](./components/radio-group.md) — 在少量可见选项中选择一个值。
+- [SgoRate](./components/rate.md) — 选择或展示评分，适合满意度评价。
+- [SgoRow](./components/row.md) — 组织栅格行并控制列间距，配合 SgoCol 使用。
+- [SgoScrollbar](./components/scrollbar.md) — 为滚动容器提供细滚动条与定位能力，需约束滚动区域尺寸。
+- [SgoSegmented](./components/segmented.md) — 切换少量互斥模式，例如日、周、月视图。
+- [SgoSelect](./components/select.md) — 从平铺或分组选项中单选、多选或搜索。
+- [SgoSlider](./components/slider.md) — 在给定范围内拖动选择数值，精确录入可配合 SgoInputNumber。
+- [SgoSpace](./components/space.md) — 设置同一行或列中元素的间距、对齐和换行。
+- [SgoSpaceCompact](./components/space-compact.md) — 将相邻的输入、选择和命令控件拼接为紧凑组合。
+- [SgoStatistic](./components/statistic.md) — 展示指标数值、单位与格式，单纯数字过渡用 SgoCountUp。
+- [SgoSteps](./components/steps.md) — 展示有序流程的当前进度，步骤由业务状态推进。
+- [SgoSwitch](./components/switch.md) — 切换即时生效的二元设置，异步失败时恢复原值。
+- [SgoTable](./components/table.md) — 按列展示、筛选和选择结构化记录。
+- [SgoTabs](./components/tabs.md) — 在同级内容面板之间切换，流程进度用 SgoSteps。
+- [SgoTag](./components/tag.md) — 标识对象状态或已选条件，颜色应配合文字。
+- [SgoText](./components/text.md) — 非交互文本，支持语义标签、排版和多行截断。
+- [SgoTimeline](./components/timeline.md) — 按时间顺序展示历史事件，支持组合 SgoTimelineItem。
+- [SgoTimelineItem](./components/timeline-item.md) — 表示时间线中的一个事件，配合 SgoTimeline 使用。
+- [SgoTimePicker](./components/time-picker.md) — 选择时分秒，默认绑定 HH:mm:ss，清空为 null。
+- [SgoTooltip](./components/tooltip.md) — 为触发元素补充短说明，图标按钮仍需可访问名称。
+- [SgoTree](./components/tree.md) — 常驻展示和操作层级节点，表单下拉选择用 SgoTreeSelect。
+- [SgoTreeSelect](./components/tree-select.md) — 在下拉树中选取节点，明确父节点是否可选。
+- [SgoUpload](./components/upload.md) — 管理文件选择、上传与取消。
+- [SgoVirtualScroll](./components/virtual-scroll.md) — 仅渲染可见窗口附近的条目，适合已加载的大列表。
+- [SgoWatermark](./components/watermark.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。

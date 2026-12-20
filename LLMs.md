@@ -5,6 +5,7 @@
 ## 可用资源
 
 - [llms.txt](./llms.txt) — 查找组件和文档入口
+- [ai/search-index.json](./ai/search-index.json) — 按用途筛选组件，按 detailPath 读取单组件 Markdown
 - [DESIGN.md](./DESIGN.md) — 了解 SGO 的配色、排版和交互规范
 - [llms-semantic.md](./llms-semantic.md) — 核对公开接口、组件选型与 CLI 用法
 - [llms-full.txt](./llms-full.txt) — 查阅完整文档和 Vue 示例，适合本地检索
