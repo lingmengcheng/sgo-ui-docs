@@ -15,7 +15,7 @@
       "description": "首次播放的起始数值。"
     },
     "mode": {
-      "type": "\"roll\" | \"count\" | undefined",
+      "type": "\"count\" | \"roll\" | undefined",
       "required": false,
       "description": "roll 以滚轮展示数字，count 插值更新数值。"
     },

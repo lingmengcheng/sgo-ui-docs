@@ -247,9 +247,9 @@ const amount = ref<number | null>(-1.5)
 import { SgoInputNumber } from 'sgo-ui'
 </script>
 <template>
-  <SgoInputNumber :model-value="3" allow-clear change-on-wheel aria-label="右侧步进" />
-  <SgoInputNumber controls-position="both" :model-value="5" aria-label="左右步进" />
-  <SgoInputNumber :keyboard="false" :controls="false" :model-value="8" aria-label="仅输入" />
+  <SgoInputNumber :default-value="3" allow-clear change-on-wheel aria-label="右侧步进" />
+  <SgoInputNumber controls-position="both" :default-value="5" aria-label="左右步进" />
+  <SgoInputNumber :keyboard="false" :controls="false" :default-value="8" aria-label="仅输入" />
 </template>
 ```
 ## number/Details

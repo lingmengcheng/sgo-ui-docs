@@ -140,14 +140,24 @@
       "description": "自定义筛选条件，返回 true 时保留该项。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
-      "description": "远程加载期间禁止选择旧候选，仍可搜索、清空或移除未锁定项。请求完成后由调用方恢复。"
+      "description": "远程查询期间禁止选择旧候选，追加分页时已有项仍可选。请求完成后由调用方恢复。"
     },
     "hasMore": {
       "type": "boolean | undefined",
       "required": false,
       "description": "标记还有后续数据，配合 load-more 请求下一页。"
+    },
+    "loadMoreError": {
+      "type": "string | boolean | undefined",
+      "required": false,
+      "description": "追加失败传 true，字符串覆盖默认提示。暂停自动请求，点击重试仍触发 load-more。重试时清空。"
+    },
+    "loadError": {
+      "type": "string | boolean | undefined",
+      "required": false,
+      "description": "首次加载或查询失败传 true，字符串覆盖默认提示。重试触发 retry 并携带当前关键词。"
     },
     "disabled": {
       "type": "boolean | undefined",
@@ -221,24 +231,26 @@
     "load-more",
     "open-change",
     "remove-tag",
+    "retry",
     "search",
     "update:modelValue",
     "update:open",
     "visible-change"
   ],
   "slots": [
-    "prefix",
-    "tag",
     "collapse",
-    "label",
-    "suffix",
-    "search",
-    "header",
-    "panel",
-    "option",
-    "loading",
     "empty",
-    "footer"
+    "footer",
+    "header",
+    "label",
+    "loading",
+    "loadingIcon",
+    "option",
+    "panel",
+    "prefix",
+    "search",
+    "suffix",
+    "tag"
   ],
   "members": [
     "blur",
@@ -365,7 +377,7 @@
                     "bindings": {
                       "disabled": "control.disabled",
                       "aria-expanded": "open",
-                      "aria-busy": "loading || undefined",
+                      "aria-busy": "isLoading || undefined",
                       "aria-controls": "uid+'-list'",
                       "aria-autocomplete": "searchable?'list':'none'",
                       "aria-required": "required || field?.required.value",
@@ -396,10 +408,16 @@
             "name": "suffix",
             "children": [
               {
-                "tag": "Spinner",
-                "class": "sgo-select__loading",
-                "condition": "loading && (!open || $slots.panel)",
-                "conditional": true
+                "tag": "slot",
+                "name": "loadingIcon",
+                "condition": "showLoading && (!open || $slots.panel)",
+                "conditional": true,
+                "children": [
+                  {
+                    "tag": "Spinner",
+                    "class": "sgo-select__loading"
+                  }
+                ]
               },
               {
                 "tag": "ChevronDown",
@@ -466,7 +484,7 @@
               {
                 "tag": "SelectionScope",
                 "bindings": {
-                  "disabled": "control.disabled || loading || (!all && values.length>=limit)"
+                  "disabled": "control.disabled || isLoading || (!all && values.length>=limit)"
                 },
                 "condition": "multiple && showSelectAll",
                 "conditional": true
@@ -476,7 +494,7 @@
                 "role": "listbox",
                 "bindings": {
                   "aria-multiselectable": "multiple",
-                  "aria-busy": "loading"
+                  "aria-busy": "isLoading"
                 },
                 "children": [
                   {
@@ -551,37 +569,67 @@
               },
               {
                 "tag": "div",
-                "class": "sgo-select__pending",
-                "condition": "loading",
+                "class": "sgo-select__waiting",
+                "aria-hidden": "true",
+                "condition": "isLoading && !showLoading && !filtered.length",
+                "conditional": true
+              },
+              {
+                "tag": "QueryState",
+                "condition": "showLoading",
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "slot",
-                    "name": "loading",
+                    "tag": "template",
+                    "condition": "$slots.loading",
+                    "conditional": true,
                     "children": [
                       {
-                        "tag": "SgoLoading"
+                        "tag": "slot",
+                        "name": "loading"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "template",
+                    "condition": "$slots.loadingIcon",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "loadingIcon"
                       }
                     ]
                   }
                 ]
               },
               {
-                "tag": "div",
-                "role": "status",
-                "condition": "!filtered.length",
+                "tag": "QueryState",
+                "condition": "!isLoading && loadError",
+                "conditional": true
+              },
+              {
+                "tag": "QueryState",
+                "condition": "!isLoading && !filtered.length && !hasMore",
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "slot",
-                    "name": "empty"
+                    "tag": "template",
+                    "condition": "$slots.empty",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "empty"
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "tag": "button",
-                "class": "sgo-select__all",
-                "condition": "hasMore && !loading",
+                "tag": "QueryState",
+                "class": "sgo-select__retry",
+                "condition": "!loadError && hasMore && loadMoreError && !isLoading",
                 "conditional": true
               }
             ]
@@ -648,7 +696,7 @@ const options = ['上海','深圳','杭州','广州'].map(city=>({label:city,val
 </script>
 
 <template>
-  <SgoSelect :options="options" multiple :model-value="['上海','深圳','杭州']"
+  <SgoSelect :options="options" multiple :default-value="['上海','深圳','杭州']"
     :collapse-tags="1" show-select-all searchable clearable aria-label="服务城市" />
 </template>
 ```
@@ -731,7 +779,7 @@ const department = ref(0)
 const partners = ref([1])
 const options = [
   { label: '华东区域数字化产品与客户服务中心', value: 0 },
-  { label: '全国供应链管理与物流运营中心', value: 1 },
+  { label: '跨部门设计规范与开发协作中心', value: 1 },
   { label: '财务部', value: 2 },
 ]
 </script>
@@ -810,37 +858,84 @@ const options = [
 ## select/Remote
 ```vue
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { SgoSelect } from 'sgo-ui'
-const options = [
-  {value:0,label:'上海',group:'华东',keywords:'shanghai'},
-  {value:1,label:'杭州',group:'华东',keywords:'hangzhou'},
-  {value:2,label:'苏州',group:'华东',disabled:true},
-  {value:3,label:'深圳',group:'华南',keywords:'shenzhen'},
-  {value:4,label:'广州',group:'华南',keywords:'guangzhou'}
-]
-const city=ref<number|null>(4)
-const count=ref(2)
-const loading=ref(false)
-const results=ref(options)
-const visible=computed(()=>results.value.slice(0,count.value))
-let version=0
-async function search(q:string) {
-  const request=++version
-  loading.value=true
-  await new Promise(resolve=>setTimeout(resolve,350))
-  if(request!==version)return
-  count.value=2
-  results.value=options.filter(o=>o.label.includes(q))
-  loading.value=false
-}
-</script>
+import { computed, onUnmounted, ref, watch } from 'vue'
+import { SgoSelect, SgoRadioGroup } from 'sgo-ui'
+const hosts =
+  '林晓 陈雨 方岩 周晴 夏禾 陆琪 温宁 安然 沈星 李静 唐雅 苏晚 许安 叶欣 陈晨 孙悦 赵青 陈果 周宁 方可 刘琳 贺云 陆晓 徐阳 林安 叶宁 周苗 张南 江月 易凡'
+    .split(' ')
+    .map((label, value) => ({ label, value }))
+const host = ref<number | null>(12)
+const pageSize = 10
+const keyword = ref('')
+const results = computed(() => hosts.filter((item) => item.label.includes(keyword.value)))
+const visible = ref<typeof hosts>([])
+const mode = ref('正常')
+const modes = ['正常', '首屏失败', '翻页失败']
+const loading = ref(false)
+const firstError = ref(false)
+const pageError = ref(false)
+let failure = ''
+let timer: ReturnType<typeof setTimeout>
 
+function request(append: boolean) {
+  clearTimeout(timer)
+  firstError.value = pageError.value = false
+  loading.value = true
+  timer = setTimeout(() => {
+    if (append && failure === '翻页失败') {
+      failure = ''
+      pageError.value = true
+    } else if (!append && failure === '首屏失败') {
+      failure = ''
+      firstError.value = true
+    } else {
+      visible.value = results.value.slice(0, (append ? visible.value.length : 0) + pageSize)
+    }
+    loading.value = false
+  }, 750)
+}
+
+function search(q: string) {
+  keyword.value = q.trim()
+  visible.value = []
+  request(false)
+}
+
+// 进入示例即请求首屏。切换场景时重新演练，保留已选成员。
+watch(mode, value => {
+  failure = value
+  search('')
+}, { immediate: true })
+onUnmounted(() => clearTimeout(timer))
+</script>
 <template>
-  <SgoSelect v-model="city" remote clearable :loading="loading" :options="visible"
-    :selected-options="[options[4]]" :has-more="count < results.length"
-    @load-more="count += 2" @search="search" aria-label="远程选择" />
+  <div class="remote">
+    <SgoRadioGroup v-model="mode" block variant="button" :options="modes.map(value => ({value,label:value}))" aria-label="模拟请求结果" />
+    <SgoSelect
+      v-model="host"
+      remote
+      clearable
+      :loading="loading"
+      :options="visible"
+      :selected-options="hosts.filter((item) => item.value === host)"
+      :has-more="visible.length > 0 && visible.length < results.length"
+      :load-error="firstError"
+      :load-more-error="pageError"
+      @retry="search"
+      @load-more="request(true)"
+      @search="search"
+      aria-label="远程选择成员"
+    />
+  </div>
 </template>
+<style scoped>
+.remote {
+  display: grid;
+  width: min(16rem, 100%);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sgo-spacing-md);
+}
+</style>
 ```
 ## select/Search
 ```vue

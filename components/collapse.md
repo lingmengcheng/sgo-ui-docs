@@ -65,9 +65,9 @@
     "update:modelValue"
   ],
   "slots": [
-    "title",
+    "content",
     "expandIcon",
-    "content"
+    "title"
   ],
   "members": []
 }
@@ -166,8 +166,8 @@
 <script setup lang="ts">
 import { SgoCollapse } from 'sgo-ui'
 const items = [
-  { key: 0, title: '配送时间', content: '工作日 16 点前付款的订单当天发货。' },
-  { key: 1, title: '退换货政策', content: '签收后七天内可在订单详情申请退换货。' },
+  { key: 0, title: '开始前准备', content: '确认参与人员、文件版本和访问权限。' },
+  { key: 1, title: '结束后审核', content: '上传审核记录并整理改进建议。' },
 ]
 </script>
 <template>
@@ -181,9 +181,9 @@ import { ref } from 'vue'
 import { SgoCollapse } from 'sgo-ui'
 const keys = ref<(string | number)[]>([0])
 const items = [
-  { key: 0, title: '配送时间', content: '工作日 16 点前付款的订单当天发货。' },
-  { key: 1, title: '退换货政策', content: '签收后七天内可在订单详情申请退换货。' },
-  { key: 2, title: '海外配送（暂未开放）', disabled: true },
+  { key: 0, title: '开始前准备', content: '确认参与人员、文件版本和访问权限。' },
+  { key: 1, title: '结束后审核', content: '上传审核记录并整理改进建议。' },
+  { key: 2, title: '多机位连播（暂未开放）', disabled: true },
 ]
 </script>
 <template>
@@ -197,9 +197,9 @@ const items = [
 import { SgoCollapse, SgoInput } from 'sgo-ui'
 </script>
 <template>
-  <SgoCollapse :items="[{ key: 'note', title: '订单备注' }]" :bordered="false">
+  <SgoCollapse :items="[{ key: 'note', title: '记录备注' }]" :bordered="false">
     <template #title="{ item }">{{ item.title }}（选填）</template>
-    <template #content><SgoInput aria-label="订单备注" placeholder="填写配送要求" /></template>
+    <template #content><SgoInput aria-label="记录备注" placeholder="填写场控提醒" /></template>
   </SgoCollapse>
 </template>
 ```
@@ -222,8 +222,8 @@ import { ref } from 'vue'
 import { SgoCollapse, SgoSpaceCompact, SgoButton, type SgoSize } from 'sgo-ui'
 const size = ref<SgoSize>('medium')
 const items = [
-  { key: 0, title: '配送时间', content: '工作日 16 点前付款的订单当天发货。' },
-  { key: 1, title: '退换货政策', content: '签收后七天内可在订单详情申请退换货。' },
+  { key: 0, title: '开始前准备', content: '确认参与人员、文件版本和访问权限。' },
+  { key: 1, title: '结束后审核', content: '上传审核记录并整理改进建议。' },
 ]
 </script>
 <template>

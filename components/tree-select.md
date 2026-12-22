@@ -25,7 +25,7 @@
       "description": "初始选择或输入内容，仅在初始化且未提供模型值时使用。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "远程加载选项时保留当前选择并显示加载反馈。"
     },
@@ -194,16 +194,17 @@
     "update:open"
   ],
   "slots": [
-    "label",
-    "tag",
     "collapse",
-    "header",
-    "suffix",
-    "search",
-    "panel",
     "empty",
     "footer",
-    "option"
+    "header",
+    "label",
+    "loadingIcon",
+    "option",
+    "panel",
+    "search",
+    "suffix",
+    "tag"
   ],
   "members": [
     "clear",
@@ -344,10 +345,16 @@
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "Spinner",
-                    "class": "sgo-select__loading",
+                    "tag": "slot",
+                    "name": "loadingIcon",
                     "condition": "pending.has(option.value as TreeKey)",
-                    "conditional": true
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "Spinner",
+                        "class": "sgo-select__loading"
+                      }
+                    ]
                   },
                   {
                     "tag": "RotateCw",
@@ -388,6 +395,17 @@
                 "conditional": true
               }
             ]
+          }
+        ]
+      },
+      {
+        "tag": "template",
+        "condition": "$slots.loadingIcon",
+        "conditional": true,
+        "children": [
+          {
+            "tag": "slot",
+            "name": "loadingIcon"
           }
         ]
       }

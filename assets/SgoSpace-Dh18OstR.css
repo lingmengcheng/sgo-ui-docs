@@ -1,0 +1,1 @@
+.sgo-space{vertical-align:middle;align-items:center;max-width:100%;display:inline-flex}.sgo-space.is-block{width:100%;display:flex}.sgo-space.is-vertical{flex-direction:column;align-items:stretch}.sgo-space.is-wrap:not(.is-vertical){flex-wrap:wrap}.sgo-space>*{min-width:0;max-width:100%}

@@ -39,6 +39,11 @@
       "required": false,
       "description": "允许查看当前内容，禁止编辑。"
     },
+    "max": {
+      "type": "string | undefined",
+      "required": false,
+      "description": "可接受的上界，包含边界值。"
+    },
     "placement": {
       "type": "\"topLeft\" | \"topRight\" | \"bottomLeft\" | \"bottomRight\" | undefined",
       "required": false,
@@ -73,11 +78,6 @@
       "type": "string | undefined",
       "required": false,
       "description": "可接受的下界，包含边界值。"
-    },
-    "max": {
-      "type": "string | undefined",
-      "required": false,
-      "description": "可接受的上界，包含边界值。"
     },
     "showNow": {
       "type": "boolean | undefined",

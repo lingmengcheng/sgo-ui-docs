@@ -55,7 +55,7 @@
       "description": "禁止操作，省略时继承上层禁用状态。"
     },
     "loading": {
-      "type": "SgoButtonLoading | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "标记等待状态，完成后由调用方恢复。"
     },
@@ -134,15 +134,7 @@
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "component",
-                    "class": "sgo-button__loading-icon",
-                    "condition": "options?.icon",
-                    "is": "options.icon",
-                    "conditional": true
-                  },
-                  {
-                    "tag": "Spinner",
-                    "conditional": true
+                    "tag": "Spinner"
                   }
                 ]
               },
@@ -351,6 +343,37 @@ import { Download, Share2, Ellipsis } from '@lucide/vue'
   <SgoButton variant="text" :icon="Ellipsis" aria-label="更多操作" />
 </template>
 ```
+## button/IconMotion
+```vue
+<script setup lang="ts">
+import { ArrowLeft, ArrowRight, Search, Upload, X } from '@lucide/vue'
+import { SgoButton } from 'sgo-ui'
+</script>
+
+<template>
+  <SgoButton type="text" shape="circle" aria-label="关闭">
+    <template #icon><X class="sgo-hover-pop" aria-hidden="true" /></template>
+  </SgoButton>
+  <SgoButton>
+    <template #icon>
+      <ArrowLeft class="sgo-hover-nudge" style="--sgo-hover-distance: -3px" aria-hidden="true" />
+    </template>
+    上一步
+  </SgoButton>
+  <SgoButton icon-placement="end">
+    下一步
+    <template #icon><ArrowRight class="sgo-hover-nudge" aria-hidden="true" /></template>
+  </SgoButton>
+  <SgoButton>
+    <template #icon><Upload class="sgo-hover-lift" aria-hidden="true" /></template>
+    上传
+  </SgoButton>
+  <SgoButton>
+    <template #icon><Search class="sgo-hover-zoom" aria-hidden="true" /></template>
+    搜索
+  </SgoButton>
+</template>
+```
 ## button/Loading
 ```vue
 <script setup lang="ts">
@@ -370,13 +393,13 @@ const busy = ref(false)
 ## button/LoadingIcon
 ```vue
 <script setup lang="ts">
-import { LoaderCircle, Hourglass } from '@lucide/vue'
+import { Hourglass } from '@lucide/vue'
 import { SgoButton } from 'sgo-ui'
 </script>
 
 <template>
   <SgoButton loading>默认</SgoButton>
-  <SgoButton :loading="{ icon: LoaderCircle }">自定义</SgoButton>
+  <SgoButton :loading="{ indicator: 'orbit' }">四点旋转</SgoButton>
   <SgoButton loading>
     <template #loadingIcon><Hourglass aria-hidden="true" /></template>
     插槽
@@ -505,18 +528,11 @@ import { SgoButton } from 'sgo-ui'
     <template #icon><ArrowLeft aria-hidden="true" /></template>
     上一步
   </SgoButton>
-  <SgoButton class="next" icon-placement="end" color="primary" variant="solid">
+  <SgoButton icon-placement="end" color="primary" variant="solid">
     下一步
-    <template #icon><ArrowRight class="arrow" aria-hidden="true" /></template>
+    <template #icon><ArrowRight aria-hidden="true" /></template>
   </SgoButton>
 </template>
-
-<style scoped>
-@media (prefers-reduced-motion: no-preference) {
-  .arrow { transition: transform var(--sgo-motion-duration-fast) ease-out }
-  .next:enabled:is(:hover, :focus-visible) .arrow { transform: translateX(.1875rem) }
-}
-</style>
 ```
 ## button/Space
 ```vue

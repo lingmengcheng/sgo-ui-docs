@@ -5,7 +5,7 @@
 {
   "props": {
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "标记等待状态，完成后由调用方恢复。"
     },
@@ -45,9 +45,10 @@
     "visible-change"
   ],
   "slots": [
-    "loading",
+    "default",
     "empty",
-    "default"
+    "loading",
+    "loadingIcon"
   ],
   "members": [
     "scrollTo",
@@ -62,16 +63,45 @@
   {
     "tag": "div",
     "class": "sgo-scroll-area",
-    "role": "list",
+    "role": "group",
     "tabindex": "0",
     "bindings": {
-      "aria-busy": "loading || undefined"
+      "aria-busy": "isLoading || undefined"
     },
     "children": [
       {
+        "tag": "QueryState",
+        "condition": "showLoading && !items.length",
+        "conditional": true,
+        "children": [
+          {
+            "tag": "template",
+            "condition": "$slots.loading",
+            "conditional": true,
+            "children": [
+              {
+                "tag": "slot",
+                "name": "loading"
+              }
+            ]
+          },
+          {
+            "tag": "template",
+            "condition": "$slots.loadingIcon",
+            "conditional": true,
+            "children": [
+              {
+                "tag": "slot",
+                "name": "loadingIcon"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "tag": "div",
         "class": "sgo-virtual-loading",
-        "condition": "loading",
+        "condition": "showLoading",
         "conditional": true,
         "children": [
           {
@@ -82,7 +112,20 @@
                 "name": "loading",
                 "children": [
                   {
-                    "tag": "SgoLoading"
+                    "tag": "SgoLoading",
+                    "children": [
+                      {
+                        "tag": "template",
+                        "condition": "$slots.loadingIcon",
+                        "conditional": true,
+                        "children": [
+                          {
+                            "tag": "slot",
+                            "name": "loadingIcon"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               }
@@ -94,10 +137,16 @@
         "tag": "slot",
         "name": "empty",
         "condition": "!items.length && !loading",
-        "conditional": true
+        "conditional": true,
+        "children": [
+          {
+            "tag": "QueryState"
+          }
+        ]
       },
       {
         "tag": "div",
+        "role": "list",
         "condition": "items.length",
         "conditional": true,
         "children": [
@@ -258,12 +307,12 @@ async function fetchOrders() {
 </script>
 
 <template>
-  <SgoButton :disabled="loading" @click="fetchOrders">{{ rows.length ? '刷新订单' : '加载订单' }}</SgoButton>
+  <SgoButton :disabled="loading" @click="fetchOrders">{{ rows.length ? '刷新记录' : '加载记录' }}</SgoButton>
   <output v-if="version">数据版本 {{ version }}</output>
-  <SgoVirtualScroll class="orders" aria-label="异步订单列表" :loading="loading"
+  <SgoVirtualScroll class="orders" aria-label="异步记录列表" :loading="loading"
     :items="rows" :height="202" :item-height="40">
-    <template #empty><div class="placeholder">点击「加载订单」获取数据</div></template>
-    <template #default="{ item }"><div class="order">订单 {{ item }}</div></template>
+    <template #empty><div class="placeholder">点击「加载记录」获取数据</div></template>
+    <template #default="{ item }"><div class="order">记录 {{ item }}</div></template>
   </SgoVirtualScroll>
 </template>
 
@@ -278,7 +327,7 @@ async function fetchOrders() {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { SgoVirtualScroll, SgoSegmented } from 'sgo-ui'
-const items = Array.from({ length: 10000 }, (_, i) => '订单 ' + String(i + 1).padStart(5, '0'))
+const items = Array.from({ length: 10000 }, (_, i) => '记录 ' + String(i + 1).padStart(5, '0'))
 const buffer = ref(4)
 const visible = ref('')
 const mounted = ref(0)
@@ -297,7 +346,7 @@ function onRange(start: number, end: number) {
     <output class="chip">挂载 {{ mounted }} 行</output>
   </div>
   <SgoVirtualScroll class="frame" :items="items" :item-height="40" :height="242"
-    aria-label="订单列表" :overscan="buffer" @visible-change="onVisible" @range-change="onRange">
+    aria-label="记录列表" :overscan="buffer" @visible-change="onVisible" @range-change="onRange">
     <template #default="{ item, index }">
       <div class="row"><span class="num">{{ index + 1 }}</span>{{ item }}</div>
     </template>

@@ -49,6 +49,11 @@
       "required": false,
       "description": "纠错等级，优先于 level。"
     },
+    "text": {
+      "type": "string | undefined",
+      "required": false,
+      "description": "码面下方的可见说明，不参与编码。"
+    },
     "icon": {
       "type": "string | undefined",
       "required": false,
@@ -69,8 +74,9 @@
     "refresh"
   ],
   "slots": [
+    "fallback",
     "status",
-    "fallback"
+    "text"
   ],
   "members": []
 }
@@ -86,64 +92,84 @@
     "conditional": true,
     "children": [
       {
-        "tag": "svg",
-        "role": "img",
-        "bindings": {
-          "aria-label": "label"
-        },
-        "condition": "matrix && status==='active'",
-        "conditional": true,
+        "tag": "div",
+        "class": "surface",
         "children": [
           {
-            "tag": "rect"
+            "tag": "svg",
+            "role": "img",
+            "bindings": {
+              "aria-label": "label"
+            },
+            "condition": "matrix && status==='active'",
+            "conditional": true,
+            "children": [
+              {
+                "tag": "rect"
+              },
+              {
+                "tag": "path"
+              }
+            ]
           },
           {
-            "tag": "path"
+            "tag": "div",
+            "class": "state",
+            "bindings": {
+              "role": "status==='loading' ? undefined : 'status'"
+            },
+            "conditional": true,
+            "children": [
+              {
+                "tag": "slot",
+                "name": "status",
+                "children": [
+                  {
+                    "tag": "template",
+                    "condition": "status==='expired'",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "button"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "template",
+                    "condition": "status==='loading'",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "SgoLoading"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "template",
+                    "conditional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "img",
+            "condition": "hasLogo && !failed && status==='active'",
+            "conditional": true
           }
         ]
       },
       {
         "tag": "div",
-        "role": "status",
-        "class": "state",
+        "class": "caption",
+        "condition": "text || $slots.text",
         "conditional": true,
         "children": [
           {
             "tag": "slot",
-            "name": "status",
-            "children": [
-              {
-                "tag": "template",
-                "condition": "status==='expired'",
-                "conditional": true,
-                "children": [
-                  {
-                    "tag": "button"
-                  }
-                ]
-              },
-              {
-                "tag": "template",
-                "condition": "status==='loading'",
-                "conditional": true,
-                "children": [
-                  {
-                    "tag": "Spinner"
-                  }
-                ]
-              },
-              {
-                "tag": "template",
-                "conditional": true
-              }
-            ]
+            "name": "text"
           }
         ]
-      },
-      {
-        "tag": "img",
-        "condition": "icon && status==='active'",
-        "conditional": true
       }
     ]
   },
@@ -164,6 +190,35 @@ import { SgoQRCode } from 'sgo-ui'
   <a href="https://vuejs.org/">Vue 官网</a>
 </template>
 ```
+## qr-code/Brand
+```vue
+<script setup lang="ts">
+import { SgoQRCode } from 'sgo-ui'
+
+const url = 'https://www.npmjs.com/package/sgo-ui'
+const logo = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#d96538"/><path d="M22 9H13a3.5 3.5 0 0 0 0 7h6a3.5 3.5 0 0 1 0 7H10" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/></svg>'
+)
+</script>
+
+<template>
+  <SgoQRCode :value="url" label="打开 SGO UI 的 npm 页面" :size="200"
+    :icon="logo" :icon-size="32" text="扫码查看 SGO UI" />
+</template>
+```
+## qr-code/Caption
+```vue
+<script setup lang="ts">
+import { SgoQRCode } from 'sgo-ui'
+const url = 'https://vuejs.org/'
+</script>
+
+<template>
+  <SgoQRCode :value="url" label="访问 Vue 官网">
+    <template #text><a :href="url">扫码或直接打开 Vue 官网</a></template>
+  </SgoQRCode>
+</template>
+```
 ## qr-code/Interactive
 ```vue
 <script setup lang="ts">
@@ -182,7 +237,7 @@ const value = ref('上海 · 设计展')
 ```vue
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
-import { SgoQRCode, SgoButton } from 'sgo-ui'
+import { SgoConfigProvider, SgoQRCode, SgoButton } from 'sgo-ui'
 const status = ref<'expired'|'active'|'scanned'|'loading'>('expired')
 const version = ref(0)
 let timer: ReturnType<typeof setTimeout>
@@ -196,8 +251,10 @@ function refresh() {
 onUnmounted(() => clearTimeout(timer))
 </script>
 <template>
-  <SgoQRCode :value="'https://vuejs.org/#'+version" label="扫码查看文档" :size="168"
+  <SgoConfigProvider :loading="{ indicator: 'orbit' }">
+    <SgoQRCode :value="'https://vuejs.org/#'+version" label="扫码查看文档" :size="168"
     error-level="H" :status="status" @refresh="refresh" />
+  </SgoConfigProvider>
   <SgoButton :disabled="status !== 'active'" @click="status='scanned'">模拟扫码</SgoButton>
   <SgoButton :disabled="status !== 'active' && status !== 'scanned'" @click="status='expired'">模拟过期</SgoButton>
 </template>

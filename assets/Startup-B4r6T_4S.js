@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ei as t,Or as n,Wi as r,ki as i,la as a,ta as o,xi as s}from"./input-examples-tBa74XR2.js";var c=i({__name:`Startup`,setup(e){return(e,i)=>(r(),s(a(n),{href:`?startup=preview#/loading`,target:`_blank`},{default:o(()=>[...i[0]||=[t(`预览启动动画（8 秒）`,-1)]]),_:1}))}}),l=e({default:()=>u}),u=c;export{l as n,u as t};

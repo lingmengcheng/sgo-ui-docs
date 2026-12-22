@@ -1,0 +1,1 @@
+.tree-choice{flex:1;align-items:center;gap:.35rem;min-width:0;display:flex}.tree-choice-label{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.tree-choice-hint{color:var(--sgo-color-text-secondary);white-space:nowrap;flex:none;margin-inline-start:auto;font-size:.85em}.tree-choice>button{flex:none}.tree-choice>input{flex:none;margin:0}

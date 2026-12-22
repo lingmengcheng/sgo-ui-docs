@@ -144,11 +144,6 @@ import { SgoDivider } from 'sgo-ui'
 </script>
 
 <template>
-  <div>
-    今天<SgoDivider vertical length="1.2em" />本周<SgoDivider
-      vertical
-      length="1.2em"
-    />本月
-  </div>
+  <div>设计规范<SgoDivider vertical />PDF<SgoDivider vertical />2.4 MB</div>
 </template>
 ```

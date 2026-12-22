@@ -87,9 +87,9 @@
     "update:pageSize"
   ],
   "slots": [
-    "total",
+    "next",
     "prev",
-    "next"
+    "total"
   ],
   "members": []
 }
@@ -134,7 +134,7 @@
           {
             "tag": "button",
             "bindings": {
-              "aria-label": "labels.prev",
+              "aria-label": "$slots.prev ? undefined : labels.prev",
               "disabled": "control.disabled || current === 1"
             },
             "children": [
@@ -204,7 +204,7 @@
           {
             "tag": "button",
             "bindings": {
-              "aria-label": "labels.next",
+              "aria-label": "$slots.next ? undefined : labels.next",
               "disabled": "control.disabled || current === count"
             },
             "children": [

@@ -72,9 +72,9 @@
   },
   "events": [],
   "slots": [
+    "description",
     "icon",
-    "title",
-    "description"
+    "title"
   ],
   "members": []
 }
@@ -192,7 +192,7 @@ const items = [
 ```vue
 <script setup lang="ts">
 import { SgoSteps } from 'sgo-ui'
-const items = [{ title: '填写信息' }, { title: '确认订单' }, { title: '完成' }]
+const items = [{ title: '填写信息' }, { title: '确认列表' }, { title: '完成' }]
 </script>
 
 <template>
@@ -245,10 +245,10 @@ const step = ref(0)
 <script setup lang="ts">
 import { SgoSteps } from 'sgo-ui'
 const items = [
-  { title: '已付款', description: '09:30' },
-  { title: '已出库', description: '10:20' },
-  { title: '配送中', description: '预计今天' },
-  { title: '签收', description: '待签收' },
+  { title: '已列表', description: '09:30' },
+  { title: '设备就绪', description: '10:20' },
+  { title: '项目中', description: '11:00' },
+  { title: '可编辑表格', description: '待结束' },
 ]
 </script>
 

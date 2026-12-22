@@ -30,7 +30,7 @@
       "description": "禁止操作，省略时继承上层禁用状态。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "标记等待状态，完成后由调用方恢复。"
     },
@@ -51,8 +51,9 @@
   ],
   "slots": [
     "checkedChildren",
-    "unCheckedChildren",
-    "default"
+    "default",
+    "loadingIcon",
+    "unCheckedChildren"
   ],
   "members": []
 }
@@ -69,8 +70,8 @@
         "tag": "input",
         "role": "switch",
         "bindings": {
-          "disabled": "control.disabled || loading",
-          "aria-busy": "loading || undefined",
+          "disabled": "control.disabled || isLoading",
+          "aria-busy": "isLoading || undefined",
           "aria-invalid": "field?.error.value ? true : undefined",
           "aria-describedby": "describeField($attrs['aria-describedby'], field?.description.value)"
         }
@@ -111,16 +112,30 @@
             "class": "sgo-switch__thumb",
             "children": [
               {
-                "tag": "Spinner",
-                "condition": "loading",
-                "conditional": true
+                "tag": "slot",
+                "name": "loadingIcon",
+                "condition": "showLoading",
+                "conditional": true,
+                "children": [
+                  {
+                    "tag": "Spinner"
+                  }
+                ]
               }
             ]
           }
         ]
       },
       {
-        "tag": "slot"
+        "tag": "span",
+        "class": "sgo-switch__caption",
+        "condition": "$slots.default",
+        "conditional": true,
+        "children": [
+          {
+            "tag": "slot"
+          }
+        ]
       }
     ]
   }
@@ -136,7 +151,6 @@ const enabled = ref(false)
 
 <template>
   <SgoSwitch v-model="enabled">接收通知</SgoSwitch>
-  <output>{{ enabled ? '已开启' : '已关闭' }}</output>
 </template>
 ```
 ## switch/Details

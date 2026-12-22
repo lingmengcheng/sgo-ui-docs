@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Wi as t,ki as n,la as r,xi as i}from"./input-examples-tBa74XR2.js";import{t as a}from"./SgoSegmented-CVeA2lIJ.js";var o=n({__name:`Block`,setup(e){return(e,n)=>(t(),i(r(a),{block:``,"default-value":`全部`,options:[`全部`,`待处理`,`已完成`],"aria-label":`任务进度`}))}}),s=e({default:()=>c}),c=o;export{s as n,c as t};

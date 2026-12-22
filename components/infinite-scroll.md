@@ -5,9 +5,14 @@
 {
   "props": {
     "error": {
+      "type": "string | boolean | undefined",
+      "required": false,
+      "description": "失败传 true，字符串覆盖默认提示。等待用户重试。"
+    },
+    "empty": {
       "type": "boolean | undefined",
       "required": false,
-      "description": "标记加载失败，等待用户重试。"
+      "description": "列表没有记录时设为 true。与 finished 一起使用，成功结束后展示空状态。"
     },
     "immediate": {
       "type": "boolean | undefined",
@@ -15,7 +20,7 @@
       "description": "挂载时检查剩余空间，不足一屏时可主动请求数据。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "标记等待状态，完成后由调用方恢复。"
     },
@@ -45,9 +50,11 @@
   ],
   "slots": [
     "default",
-    "loading",
+    "empty",
     "error",
-    "finished"
+    "finished",
+    "loading",
+    "loadingIcon"
   ],
   "members": [
     "check",
@@ -65,7 +72,7 @@
     "class": "sgo-scroll-area",
     "tabindex": "0",
     "bindings": {
-      "aria-busy": "loading"
+      "aria-busy": "isLoading"
     },
     "children": [
       {
@@ -74,15 +81,23 @@
       {
         "tag": "slot",
         "name": "loading",
-        "condition": "loading",
+        "condition": "showLoading",
         "conditional": true,
         "children": [
           {
-            "tag": "div",
+            "tag": "QueryState",
             "class": "sgo-infinite-loading",
             "children": [
               {
-                "tag": "SgoLoading"
+                "tag": "template",
+                "condition": "$slots.loadingIcon",
+                "conditional": true,
+                "children": [
+                  {
+                    "tag": "slot",
+                    "name": "loadingIcon"
+                  }
+                ]
               }
             ]
           }
@@ -91,18 +106,64 @@
       {
         "tag": "slot",
         "name": "error",
-        "condition": "error",
-        "conditional": true
+        "condition": "!isLoading && error",
+        "conditional": true,
+        "children": [
+          {
+            "tag": "QueryState"
+          }
+        ]
+      },
+      {
+        "tag": "slot",
+        "name": "empty",
+        "condition": "!isLoading && finished && empty",
+        "conditional": true,
+        "children": [
+          {
+            "tag": "QueryState"
+          }
+        ]
       },
       {
         "tag": "slot",
         "name": "finished",
-        "condition": "finished",
+        "condition": "!isLoading && finished",
         "conditional": true
       }
     ]
   }
 ]
+```
+## infinite-scroll/Empty
+```vue
+<script setup lang="ts">
+import { onUnmounted, ref } from 'vue'
+import { SgoButton, SgoInfiniteScroll } from 'sgo-ui'
+const loading = ref(false)
+const finished = ref(false)
+let timer: ReturnType<typeof setTimeout>
+function load() {
+  loading.value = true
+  finished.value = false
+  timer = setTimeout(() => {
+    loading.value = false
+    finished.value = true
+  }, 900)
+}
+onUnmounted(() => clearTimeout(timer))
+</script>
+
+<template>
+  <div class="messages">
+    <SgoButton :disabled="loading" @click="load">刷新分组消息</SgoButton>
+    <SgoInfiniteScroll empty :height="128" :loading="loading" :finished="finished"
+      aria-label="未读分组消息" @load="load" />
+  </div>
+</template>
+<style scoped>
+.messages { width: 100%; display: grid; justify-items: start; gap: var(--sgo-spacing-md) }
+</style>
 ```
 ## infinite-scroll/InfiniteScroll
 ```vue
@@ -230,7 +291,7 @@ function restart() {
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SgoInfiniteScroll, SgoButton } from 'sgo-ui'
+import { SgoInfiniteScroll } from 'sgo-ui'
 const error = ref(false)
 const loading = ref(false)
 const count = ref(3)
@@ -246,12 +307,9 @@ async function load() {
 </script>
 
 <template>
-  <SgoInfiniteScroll class="frame" aria-label="审批消息" :height="222"
+  <SgoInfiniteScroll class="frame" aria-label="分组消息" :height="222"
     :error="error" :loading="loading" :finished="count === 6" @load="load">
-    <div v-for="i in count" :key="i" class="row">审批消息 {{ i }}<small v-if="i > 3" class="chip">已补载</small></div>
-    <template #error="{ retry }">
-      <div class="note" role="alert">第 2 页加载失败 <SgoButton variant="outlined" color="primary" @click="retry">重试</SgoButton></div>
-    </template>
+    <div v-for="i in count" :key="i" class="row">分组消息 {{ i }}<small v-if="i > 3" class="chip">已补载</small></div>
     <template #finished><div class="note">全部 6 条消息已加载</div></template>
   </SgoInfiniteScroll>
 </template>

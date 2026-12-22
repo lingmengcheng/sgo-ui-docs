@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Wi as t,ki as n,la as r,xi as i}from"./input-examples-tBa74XR2.js";import{t as a}from"./SgoBreadcrumb-xIf0gUxa.js";var o=n({__name:`Basic`,setup(e){return(e,n)=>(t(),i(r(a),{"aria-label":`当前路径`,items:[{title:`组件总览`,href:`#/overview`},{title:`导航组件`},{title:`面包屑`}]}))}}),s=e({default:()=>c}),c=o;export{s as n,c as t};

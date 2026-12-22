@@ -92,11 +92,11 @@
     "update:modelValue"
   ],
   "slots": [
-    "left",
-    "label",
-    "right",
+    "default",
     "extra",
-    "default"
+    "label",
+    "left",
+    "right"
   ],
   "members": []
 }
@@ -141,6 +141,7 @@
                     "tag": "button",
                     "role": "tab",
                     "bindings": {
+                      "aria-keyshortcuts": "(tab.closable ?? closable) ? 'Delete' : undefined",
                       "aria-label": "tab.label",
                       "disabled": "tab.disabled || control.disabled",
                       "tabindex": "selected === tab ? 0 : -1",
@@ -155,18 +156,14 @@
                     ]
                   },
                   {
-                    "tag": "button",
+                    "tag": "span",
                     "class": "close",
-                    "bindings": {
-                      "disabled": "tab.disabled || control.disabled",
-                      "aria-label": "(locale.close ?? zhCN.close) + ' ' + tab.label"
-                    },
+                    "aria-hidden": "true",
                     "condition": "tab.closable ?? closable",
                     "conditional": true,
                     "children": [
                       {
-                        "tag": "X",
-                        "aria-hidden": "true"
+                        "tag": "X"
                       }
                     ]
                   }
@@ -224,8 +221,8 @@
 <script setup lang="ts">
 import { SgoTabs } from 'sgo-ui'
 const items = [
-  { value: 'week', label: '近一周', content: '订单 128 笔' },
-  { value: 'month', label: '近一月', content: '订单 546 笔' },
+  { value: 'week', label: '近一周', content: '项目 128 场' },
+  { value: 'month', label: '近一月', content: '项目 546 场' },
 ]
 </script>
 <template>

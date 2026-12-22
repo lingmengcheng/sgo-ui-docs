@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Wi as t,ki as n,la as r,xi as i}from"./input-examples-tBa74XR2.js";import{t as a}from"./SgoProgress-Cig1rk0v.js";var o=n({__name:`ProgressBasic`,setup(e){return(e,n)=>(t(),i(r(a),{percentage:60,"aria-label":`上传进度`}))}}),s=e({default:()=>c}),c=o;export{s as n,c as t};

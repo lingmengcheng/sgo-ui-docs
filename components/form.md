@@ -116,8 +116,8 @@
     "submit"
   ],
   "slots": [
-    "default",
-    "actions"
+    "actions",
+    "default"
   ],
   "members": [
     "clearValidate",
@@ -454,10 +454,10 @@ const check = (value: unknown) => /^SG-\d{4}$/.test(String(value)) || '请输入
 import { ref, watch } from 'vue'
 import { SgoButton, SgoForm, SgoFormItem, SgoInput, SgoInputNumber, SgoRadioGroup, SgoSelect, SgoSwitch } from 'sgo-ui'
 
-const data = ref({name:'', city:null as number | null, access:'team', days:7, notify:true})
+const data = ref({name:'', room:null as number | null, access:'team', days:7, notify:true})
 const saved = ref('')
 watch(data, () => { saved.value = '' }, { deep: true })
-const locations = [{label:'上海',value:0},{label:'杭州',value:1},{label:'深圳',value:2}]
+const rooms = [{label:'设计组',value:0},{label:'开发组',value:1},{label:'测试组',value:2}]
 const access = [{label:'仅自己',value:'private'},{label:'团队',value:'team'}]
 </script>
 <template>
@@ -466,8 +466,8 @@ const access = [{label:'仅自己',value:'private'},{label:'团队',value:'team'
     <SgoFormItem label="项目名称" prop="name" required help="最多 24 个字符">
       <SgoInput v-model.trim="data.name" :maxlength="24" placeholder="输入项目名称" />
     </SgoFormItem>
-    <SgoFormItem label="所在城市" prop="city" required>
-      <SgoSelect v-model="data.city" :options="locations" clearable searchable />
+    <SgoFormItem label="分组" prop="room" required>
+      <SgoSelect v-model="data.room" :options="rooms" clearable searchable />
     </SgoFormItem>
     <SgoFormItem label="可见范围" prop="access">
       <SgoRadioGroup v-model="data.access" :options="access" />
@@ -475,11 +475,11 @@ const access = [{label:'仅自己',value:'private'},{label:'团队',value:'team'
     <SgoFormItem label="保留天数" prop="days" required help="允许 1 到 30 天">
       <SgoInputNumber v-model="data.days" :min="1" :max="30" />
     </SgoFormItem>
-    <SgoFormItem label="项目通知" prop="notify">
+    <SgoFormItem label="变更提醒" prop="notify">
       <SgoSwitch v-model="data.notify">接收变更提醒</SgoSwitch>
     </SgoFormItem>
     <template #actions>
-      <SgoButton color="primary" variant="solid" html-type="submit">保存设置</SgoButton>
+      <SgoButton color="primary" variant="solid" html-type="submit">保存项目</SgoButton>
       <SgoButton html-type="reset">重置</SgoButton>
       <output aria-live="polite">{{saved ? '已保存「'+saved+'」' : ''}}</output>
     </template>

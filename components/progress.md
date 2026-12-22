@@ -50,7 +50,7 @@
       "description": "仪表盘缺口位置，默认底部。"
     },
     "strokeLinecap": {
-      "type": "\"round\" | \"butt\" | \"square\" | undefined",
+      "type": "\"square\" | \"round\" | \"butt\" | undefined",
       "required": false,
       "description": "线条端点形状，默认圆头。"
     },
@@ -85,7 +85,7 @@
       "description": "指定线形、圆形或仪表盘外观。"
     },
     "status": {
-      "type": "\"success\" | \"warning\" | \"danger\" | undefined",
+      "type": "\"warning\" | \"success\" | \"danger\" | undefined",
       "required": false,
       "description": "语义状态，影响当前项的视觉反馈。"
     },

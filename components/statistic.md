@@ -55,7 +55,7 @@
       "description": "无有效数值时的替代文本。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "标记等待状态，完成后由调用方恢复。"
     },
@@ -97,11 +97,12 @@
   },
   "events": [],
   "slots": [
-    "title",
+    "footer",
+    "loadingIcon",
     "prefix",
-    "value",
     "suffix",
-    "footer"
+    "title",
+    "value"
   ],
   "members": []
 }
@@ -114,7 +115,7 @@
     "tag": "div",
     "class": "sgo-statistic",
     "bindings": {
-      "aria-busy": "loading"
+      "aria-busy": "isLoading"
     },
     "children": [
       {
@@ -136,8 +137,21 @@
           {
             "tag": "SgoLoading",
             "class": "pending",
-            "condition": "loading",
-            "conditional": true
+            "condition": "showLoading",
+            "conditional": true,
+            "children": [
+              {
+                "tag": "template",
+                "condition": "$slots.loadingIcon",
+                "conditional": true,
+                "children": [
+                  {
+                    "tag": "slot",
+                    "name": "loadingIcon"
+                  }
+                ]
+              }
+            ]
           },
           {
             "tag": "div",
@@ -232,8 +246,8 @@ const orders = ref(975)
 </script>
 <template>
   <div class="orders">
-    <SgoStatistic title="已完成订单" :value="orders" suffix="单" animated :duration="750" />
-    <SgoButton variant="outlined" color="primary" @click="orders += 25">新增 25 单</SgoButton>
+    <SgoStatistic title="已完成项目" :value="orders" suffix="场" animated :duration="750" />
+    <SgoButton variant="outlined" color="primary" @click="orders += 25">新增 25 场</SgoButton>
   </div>
 </template>
 <style scoped>

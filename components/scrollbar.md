@@ -94,25 +94,26 @@
 import { SgoScrollbar } from 'sgo-ui'
 </script>
 <template>
-  <SgoScrollbar :height="168" label="变更记录" class="history">
-    <div
-      v-for="(title, i) in [
-        '新增图标集',
-        '更新组件文档',
-        '优化表单提示',
-        '增加英文文案',
-        '更新主题色',
-        '完善键盘导航',
-        '新增导出功能',
-        '调整列表间距',
-      ]"
-      :key="title"
-      class="record"
-    >
-      <span>{{ title }}</span
-      ><span>v1.{{ 8 - i }}</span>
-    </div>
-  </SgoScrollbar>
+  <div class="sgo-scroll-blur">
+    <SgoScrollbar :height="168" label="变更记录" class="history">
+      <div
+        v-for="(title, i) in [
+          '新增图标集',
+          '更新组件文档',
+          '优化表单提示',
+          '增加英文文案',
+          '更新主题色',
+          '完善键盘导航',
+          '新增导出功能',
+          '调整列表间距',
+        ]"
+        :key="title"
+        class="record"
+      >
+        <span>{{ title }}</span><span>v1.{{ 8 - i }}</span>
+      </div>
+    </SgoScrollbar>
+  </div>
 </template>
 <style scoped>
 .history {
@@ -198,7 +199,7 @@ const all = ref(false)
 import { SgoScrollbar } from 'sgo-ui'
 </script>
 <template>
-  <SgoScrollbar axis="both" :height="204" label="各区域每月订单数量" shadow contain class="ledger">
+  <SgoScrollbar axis="both" :height="204" label="各区域每月记录数量" shadow contain class="ledger">
     <table>
       <thead>
         <tr>

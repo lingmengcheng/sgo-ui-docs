@@ -10,9 +10,12 @@
 
 - [轻量检索](./ai/search-index.json)
 - [SgoAffix](./components/affix.md) — 在滚动时固定工具栏，回到原位置后恢复文档流。
+- [SgoAlert](./components/alert.md) — 在当前区域持续展示提示，短暂操作反馈用 Message。
 - [SgoAnchor](./components/anchor.md) — 按章节定位长页面，链接目标需有稳定且唯一的 id。
 - [SgoAutocomplete](./components/autocomplete.md) — 为自由输入提供可选建议。
+- [SgoAvatar](./components/avatar.md) — 标识用户和团队，支持文字和图片。商品大图请使用 Image。
 - [SgoBackTop](./components/back-top.md) — 返回当前滚动容器顶部，嵌套滚动时指定实际容器。
+- [SgoBadge](./components/badge.md) — 提示未读数量或更新状态。分类说明请使用 Tag。
 - [SgoBorderBeam](./components/border-beam.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。
 - [SgoBreadcrumb](./components/breadcrumb.md) — 展示当前位置，最后一项标记为当前页。
 - [SgoButton](./components/button.md) — 执行命令或提交表单。导航请使用 SgoLink。
@@ -41,21 +44,26 @@
 - [SgoInfiniteScroll](./components/infinite-scroll.md) — 接近列表边界时请求下一批数据，调用方维护加载和结束状态。
 - [SgoInput](./components/input.md) — 输入文本、手机号和保留前导零的编号。数值步进用 SgoInputNumber。
 - [SgoInputNumber](./components/input-number.md) — 输入可计算的数量，支持步长和上下限。
+- [SgoLayout](./components/layout.md) — 组织页头、侧栏、正文与页脚。局部字段排列用 Row 和 Col。
 - [SgoLink](./components/link.md) — 原生链接，保留浏览器导航、打开新标签页和下载行为。
 - [SgoLoading](./components/loading.md) — 为异步区域显示加载遮罩，服务句柄在请求结束后关闭。
 - [SgoMarquee](./components/marquee.md) — 按方向和速度自动滚动内容，重要信息应有静态阅读途径。
 - [SgoMasonry](./components/masonry.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。
 - [SgoMenu](./components/menu.md) — 在模块之间切换。方向键跳过禁用项，Esc 返回父级。
 - [SgoPagination](./components/pagination.md) — 按页浏览结果集，筛选条件变化时由调用方重置页码。
+- [SgoPopconfirm](./components/popconfirm.md) — 确认可恢复的局部操作，高风险操作用 Dialog。
+- [SgoPopover](./components/popover.md) — 点击查看可交互的补充内容，短文本说明用 Tooltip。
 - [SgoProgress](./components/progress.md) — 只读展示任务完成比例，用户调整数值用 SgoSlider。
 - [SgoQRCode](./components/qr-code.md) — 为内容叠加可见水印，访问权限仍由业务系统控制。
 - [SgoRadio](./components/radio.md) — 表示单个互斥选项，多项共享值时配合 SgoRadioGroup。
 - [SgoRadioGroup](./components/radio-group.md) — 在少量可见选项中选择一个值。
 - [SgoRate](./components/rate.md) — 选择或展示评分，适合满意度评价。
+- [SgoResult](./components/result.md) — 展示完整任务的处理结果，局部异常用 Alert。
 - [SgoRow](./components/row.md) — 组织栅格行并控制列间距，配合 SgoCol 使用。
 - [SgoScrollbar](./components/scrollbar.md) — 为滚动容器提供细滚动条与定位能力，需约束滚动区域尺寸。
 - [SgoSegmented](./components/segmented.md) — 切换少量互斥模式，例如日、周、月视图。
 - [SgoSelect](./components/select.md) — 从平铺或分组选项中单选、多选或搜索。
+- [SgoSkeleton](./components/skeleton.md) — 首屏等待时预留内容位置。刷新已挂载内容时使用 Loading。
 - [SgoSlider](./components/slider.md) — 在给定范围内拖动选择数值，精确录入可配合 SgoInputNumber。
 - [SgoSpace](./components/space.md) — 设置同一行或列中元素的间距、对齐和换行。
 - [SgoSpaceCompact](./components/space-compact.md) — 将相邻的输入、选择和命令控件拼接为紧凑组合。

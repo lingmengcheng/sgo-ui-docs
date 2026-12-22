@@ -1,0 +1,1 @@
+.sgo-virtual-loading{z-index:1;pointer-events:none;justify-content:center;align-items:flex-start;height:0;display:flex;position:sticky;inset-block-start:0;inset-inline-start:0}.sgo-virtual-loading>div{background:var(--sgo-color-bg-container);border-radius:var(--sgo-border-radius);box-shadow:0 0 0 1px var(--sgo-color-border);margin-block-start:.5rem;padding:.375rem .75rem}

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ei as t,Wi as n,ki as r,la as i,ta as a,xi as o}from"./input-examples-tBa74XR2.js";import{t as s}from"./SgoResult-BA4OFg9i.js";var c=r({__name:`Basic`,setup(e){return(e,r)=>(n(),o(i(s),{type:`success`,title:`导入完成`},{default:a(()=>[...r[0]||=[t(`已写入 28 条记录。`,-1)]]),_:1}))}}),l=e({default:()=>u}),u=c;export{l as n,u as t};

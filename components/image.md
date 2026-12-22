@@ -73,8 +73,8 @@
     "switch"
   ],
   "slots": [
-    "placeholder",
-    "error"
+    "error",
+    "placeholder"
   ],
   "members": [
     "close",
@@ -214,7 +214,7 @@ const images = ['./landscape-0.jpg', './landscape-1.jpg', './landscape-2.jpg']
 import { SgoImage } from 'sgo-ui'
 </script>
 <template>
-  <div class="sgo-scroll-area" style="height: 12rem; overflow: auto; display: grid; gap: 0.5rem">
+  <div class="sgo-scroll-area" tabindex="0" style="height: 12rem; overflow: auto; display: grid; gap: 0.5rem">
     <SgoImage
       v-for="i in 3"
       :key="i"

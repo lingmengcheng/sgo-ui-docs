@@ -128,30 +128,16 @@ const sizes = { small: '小号', medium: '中号', large: '大号' }
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SgoCheckbox, SgoSpaceCompact, SgoButton } from 'sgo-ui'
+import { SgoCheckbox, SgoSpaceCompact, SgoInput } from 'sgo-ui'
+
 const locked = ref(false)
-const page = ref(1)
 </script>
 
 <template>
   <SgoCheckbox v-model="locked">禁用整组</SgoCheckbox>
-  <SgoSpaceCompact color="primary" :disabled="locked" aria-label="分页">
-    <SgoButton :disabled="page === 1" @click="page--">上一页</SgoButton>
-    <SgoButton @click="page++">下一页</SgoButton>
+  <SgoSpaceCompact :disabled="locked" orientation="vertical" aria-label="成员信息">
+    <SgoInput aria-label="成员姓名" placeholder="成员姓名" />
+    <SgoInput aria-label="联系电话" placeholder="联系电话" />
   </SgoSpaceCompact>
-  <output>第 {{ page }} 页</output>
-</template>
-```
-## space/Vertical
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { SgoSpaceCompact, SgoButton } from 'sgo-ui'
-const zoom = ref(1)
-</script>
-
-<template>
-  <SgoSpaceCompact vertical aria-label="缩放"><SgoButton @click="zoom++">放大</SgoButton><SgoButton :disabled="zoom === 1" @click="zoom--">缩小</SgoButton></SgoSpaceCompact>
-  <output>{{ zoom }} 倍</output>
 </template>
 ```

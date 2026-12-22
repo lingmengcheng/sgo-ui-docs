@@ -44,10 +44,10 @@
     "image-error"
   ],
   "slots": [
-    "image",
-    "title",
+    "default",
     "description",
-    "default"
+    "image",
+    "title"
   ],
   "members": []
 }

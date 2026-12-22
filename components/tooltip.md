@@ -112,9 +112,9 @@
     "visible-change"
   ],
   "slots": [
+    "content",
     "default",
-    "title",
-    "content"
+    "title"
   ],
   "members": [
     "hide",

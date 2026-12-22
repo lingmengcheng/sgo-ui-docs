@@ -34,6 +34,11 @@
       "required": false,
       "description": "紧凑布局适合密集工具栏，可与明暗主题组合。省略时继承，false 恢复常规密度。"
     },
+    "loading": {
+      "type": "LoadingConfig | undefined",
+      "required": false,
+      "description": "子组件默认加载图形和延迟，嵌套时按字段继承。"
+    },
     "button": {
       "type": "{ autoInsertSpace?: boolean | undefined; } | undefined",
       "required": false,
@@ -47,12 +52,17 @@
     "primary": {
       "type": "string | undefined",
       "required": false,
-      "description": "优先于 colors.primary，彩色实心按钮默认白字。"
+      "description": "优先于 colors.primary，十六进制实心背景自动选择黑白前景。"
     },
     "colors": {
       "type": "Partial<Record<SgoColorName, string>> | undefined",
       "required": false,
       "description": "按语义覆盖颜色，未配置的变量沿用当前主题。"
+    },
+    "tokens": {
+      "type": "Partial<Record<`--sgo-${string}`, string>> | undefined",
+      "required": false,
+      "description": "覆盖当前子树的 SGO CSS 变量，键名包含 --sgo- 前缀。同名变量优先于主题属性。"
     },
     "radius": {
       "type": "SgoCssLength | undefined",
@@ -93,12 +103,12 @@
 import { ref } from 'vue'
 import { SgoButton, SgoConfigProvider, SgoInput, SgoSwitch } from 'sgo-ui'
 
-const compact = ref(true)
+const compact = ref(false)
 const query = ref('')
 </script>
 
 <template>
-  <SgoSwitch v-model="compact">紧凑模式</SgoSwitch>
+  <SgoSwitch v-model="compact">紧凑主题</SgoSwitch>
   <SgoConfigProvider class="toolbar" :compact="compact" size="medium">
     <SgoInput v-model="query" aria-label="项目名称" placeholder="项目名称" width="9rem" />
     <SgoButton @click="query = ''">清空</SgoButton>
@@ -126,7 +136,7 @@ const options = [
     <SgoInput placeholder="项目名称" aria-label="项目名称" />
     <SgoSelect :options="['设计组','研发组']" placeholder="团队" aria-label="团队" />
     <SgoDatePicker placeholder="截止日期" aria-label="截止日期" />
-    <SgoInputNumber :model-value="3" aria-label="人数" />
+    <SgoInputNumber :default-value="3" aria-label="人数" />
     <SgoInput variant="outlined" placeholder="始终描边" aria-label="始终描边" />
   </SgoConfigProvider>
 </template>

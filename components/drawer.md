@@ -125,9 +125,9 @@
     "update:open"
   ],
   "slots": [
-    "header",
     "default",
-    "footer"
+    "footer",
+    "header"
   ],
   "members": [
     "close"
@@ -222,8 +222,8 @@ const visible = ref(false)
 </script>
 
 <template>
-  <SgoButton @click="visible = true">查看订单</SgoButton>
-  <SgoDrawer v-model="visible" title="订单详情"> 订单号 SG-2026-08<br />状态 · 已发货 </SgoDrawer>
+  <SgoButton @click="visible = true">查看记录</SgoButton>
+  <SgoDrawer v-model="visible" title="记录详情"> 记录编号 SG-2026-08<br />状态 · 进行中 </SgoDrawer>
 </template>
 ```
 ## drawer/DrawerForm
@@ -274,18 +274,31 @@ async function check(reason: string) {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { SgoDrawer, SgoButton } from 'sgo-ui'
+
 const visible = ref(false)
+const channels = ['官网', '小程序', '门店', '展会']
+const assets = ['主视觉', '横幅', '海报', '邀请函', '产品手册', '展示视频']
+const files = channels.flatMap(channel => assets.map(asset => channel + ' · ' + asset))
 </script>
 
 <template>
-  <SgoButton @click="visible = true">查看说明</SgoButton>
-  <SgoDrawer v-model="visible" title="使用说明" :close-on-click-modal="false">
-    <p v-for="n in 40" :key="n">第 {{ n }} 条 · 内容仅限团队内部使用。</p>
-    <template #footer="{ close }"
-      ><SgoButton variant="outlined" color="primary" @click="close('confirm')">我知道了</SgoButton></template
-    >
+  <SgoButton @click="visible = true">查看交付清单</SgoButton>
+  <SgoDrawer v-model="visible" title="春季发布会 · 交付清单" :close-on-click-modal="false">
+    <ol>
+      <li v-for="file in files" :key="file">{{ file }}</li>
+    </ol>
+    <template #footer="{ close }">
+      <span>共 {{ files.length }} 项</span>
+      <SgoButton @click="close()">关闭清单</SgoButton>
+    </template>
   </SgoDrawer>
 </template>
+
+<style scoped>
+ol { margin: 0; padding-inline-start: 2rem }
+li { padding: 12px 0; border-bottom: 1px solid var(--sgo-color-border-secondary) }
+li::marker { color: var(--sgo-color-text-secondary) }
+</style>
 ```
 ## drawer/DrawerSide
 ```vue

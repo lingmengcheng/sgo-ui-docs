@@ -1,48 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" width="920" height="660" role="img" aria-labelledby="title desc">
-<title id="title">SGO UI 体系架构</title>
-<desc id="desc">设计规范同时指导 Vue 组件与开发工具。左侧为运行时，右侧为清单、工具和用户自己的 AI 客户端。</desc>
-<style>
-text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;fill:#292722}
-.h{font-size:22px;font-weight:650}.sub{font-size:16px;fill:#625d56}.accent{font-size:15px;fill:#983e1b;font-weight:650;letter-spacing:1px}.box{fill:white;stroke:#ddd7ce}.path{fill:none;stroke:#d96538;stroke-width:2;marker-end:url(#tip)}
-</style>
-<defs>
-<marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#d96538"/></marker>
-</defs>
-<rect width="920" height="660" rx="18" fill="#f8f6f2"/>
-<path transform="translate(33 26)" fill="#d96538" d="M14 16C6 16 2 11 2 4c8 0 12 4 12 12Zm3-3C17 5 22 1 30 1c0 8-5 12-13 12ZM14 30C6 30 2 25 2 18c8 0 12 4 12 12Zm3-2c0-8 5-12 13-12 0 8-5 12-13 12Z"/>
-<text x="80" y="50" class="h">SGO UI 体系架构</text>
-<text x="884" y="48" text-anchor="end" class="sub">拾麦品牌管理有限公司</text>
-<rect x="34" y="78" width="852" height="76" rx="10" fill="#362d27"/>
-<text x="60" y="124" class="h" style="fill:#fff">SGO Design</text>
-<text x="856" y="122" text-anchor="end" style="fill:#fff0df">暖橙标识　·　语义变量　·　控件尺寸　·　交互与无障碍规范</text>
-<text x="34" y="196" class="accent">01　界面运行时</text>
-<text x="492" y="196" class="accent">02　开发工具链</text>
-<path class="path" d="M231 154V210"/><path class="path" d="M689 154V210"/>
-<g class="box">
-<rect x="34" y="216" width="394" height="104" rx="10"/>
-<rect x="34" y="360" width="394" height="104" rx="10"/>
-<rect x="492" y="216" width="394" height="104" rx="10"/>
-<rect x="492" y="360" width="394" height="104" rx="10"/>
-</g>
-<rect x="34" y="509" width="394" height="102" rx="10" fill="#ffe6d4"/>
-<rect x="492" y="509" width="394" height="102" rx="10" fill="#eeeae4" stroke="#9b9186" stroke-dasharray="6 5"/>
-<g text-anchor="middle">
-<text x="231" y="257" class="h">主题与配置</text>
-<text x="231" y="291" class="sub">CSS 变量 · ConfigProvider · 语言包</text>
-<text x="231" y="401" class="h">Vue 组件与服务</text>
-<text x="231" y="435" class="sub">布局 · 表单 · 导航 · 数据 · 反馈</text>
-<text x="231" y="550" class="h">业务应用</text>
-<text x="231" y="582" class="sub">组件与样式按需加载 · SSR 与水合</text>
-<text x="689" y="257" class="h">版本化组件清单</text>
-<text x="689" y="291" class="sub">发布声明 · 主题变量 · Vue 示例</text>
-<text x="689" y="401" class="h">开发助手接入</text>
-<text x="689" y="435" class="sub">CLI · MCP · Skills · llms.txt</text>
-<text x="689" y="550" class="h">用户的 AI 工具</text>
-<text x="689" y="582" class="sub">Codex · Claude Code · Cursor</text>
-<text x="460" y="640" class="sub">共享同一版本的 API　 /　橙色箭头表示能力与资料的提供方向</text>
-</g>
-<path class="path" d="M231 320V354"/><path class="path" d="M231 464V503"/>
-<path class="path" d="M689 320V354"/><path class="path" d="M689 464V503"/>
-<path class="path" d="M428 398H460V270H486"/>
-<path class="path" d="M492 562H434"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570" role="img" aria-labelledby="title summary">
+  <title id="title">SGO UI 体系架构</title>
+  <desc id="summary">应用从主题配置、组件与服务到业务页面。开发工具从组件资料、CLI、Skills 和 MCP 到项目验证。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeddf"/></linearGradient>
+    <linearGradient id="orange" x2="1" y2=".6"><stop stop-color="#ffb17e"/><stop offset="1" stop-color="#d96538"/></linearGradient>
+    <path id="sheet" d="M48 85Q32 77 48 69L185 6Q200 -1 215 6L352 69Q368 77 352 85L215 148Q200 155 185 148Z"/>
+    <g id="plate"><use href="#sheet" y="8" fill="#efa483"/><use href="#sheet" stroke="#e78f66"/></g>
+    <g id="blocks"><rect x="10" y="10" width="56" height="56" rx="10"/><rect x="74" y="10" width="56" height="56" rx="10"/><rect x="10" y="74" width="56" height="56" rx="10"/><rect x="74" y="74" width="56" height="56" rx="10"/></g>
+  </defs>
+  <style>
+    text{font:16px -apple-system,"PingFang SC",sans-serif;fill:#62534c}
+    .h{font-size:22px;font-weight:600;fill:#28201d}
+    .accent{fill:#963913;font-weight:600}
+  </style>
+  <rect width="1080" height="570" fill="#fcf9f6" rx="24"/>
+  <text x="54" y="65" class="h" style="font-size:30px">SGO UI 体系架构</text>
+  <text class="accent" x="54" y="101">SGO DESIGN　 /　 组件、主题与开发工具</text>
+  <g transform="translate(26 150)">
+    <path d="M42 85V246M358 85V246M200 151V318" stroke="#d96538" stroke-dasharray="4 6"/>
+    <use href="#plate" y="158" fill="url(#paper)"/>
+    <use href="#blocks" transform="matrix(.94 .43 -.94 .43 200 174)" fill="#eda27f"/>
+    <use href="#plate" y="88" fill="url(#orange)"/>
+    <use href="#blocks" transform="matrix(.94 .43 -.94 .43 200 104)" fill="#ffe4d1"/>
+    <use href="#plate" y="18" fill="url(#paper)"/>
+    <g transform="matrix(.94 .43 -.94 .43 200 34)" fill="#d96538">
+      <rect x="10" y="10" width="120" height="17" rx="5"/>
+      <rect x="10" y="34" width="30" height="96" rx="5" opacity=".38"/>
+      <rect x="48" y="34" width="82" height="27" rx="6" opacity=".85"/>
+      <rect x="48" y="68" width="82" height="27" rx="6" opacity=".65"/>
+      <rect x="48" y="102" width="82" height="27" rx="6" opacity=".45"/>
+    </g>
+  </g>
+  <text x="470" y="105" class="accent">应用运行时</text><text x="765" y="105" class="accent">开发工具</text>
+  <path d="M470 127H1020M470 250H1020M470 373H1020" stroke="#e3d8d0"/>
+  <g class="steps">
+    <text x="470" y="177" class="h">01　主题与配置</text><text x="470" y="212">颜色、尺寸、语言与交互状态</text>
+    <text x="470" y="300" class="h">02　组件与服务</text><text x="470" y="335">Vue 组件、按需样式与反馈服务</text>
+    <text x="470" y="423" class="h">03　业务页面</text><text x="470" y="458">查询列表、编辑表单与团队工作台</text>
+    <text x="765" y="177" class="h">01　组件资料</text><text x="765" y="212">类型声明、使用文档与示例</text>
+    <text x="765" y="300" class="h">02　CLI、Skills 与 MCP</text><text x="765" y="335">按项目版本查询组件用法</text>
+    <text x="765" y="423" class="h">03　项目验证</text><text x="765" y="458">检查导入、类型、交互与构建</text>
+  </g>
+  <text x="470" y="525" class="accent">开发工具按需启用，应用运行时无需连接 AI 服务。</text>
 </svg>

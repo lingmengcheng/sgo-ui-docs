@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Wi as t,ki as n,la as r,xi as i}from"./input-examples-tBa74XR2.js";import{t as a}from"./SgoSteps-BhIP6oVU.js";var o=n({__name:`StepsBasic`,setup(e){let n=[{title:`填写信息`},{title:`确认列表`},{title:`完成`}];return(e,o)=>(t(),i(r(a),{items:n,"model-value":1}))}}),s=e({default:()=>c}),c=o;export{s as n,c as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Di as t,Ei as n,Or as r,Wi as i,fr as a,ki as o,la as s,ta as c,xi as l}from"./input-examples-tBa74XR2.js";var u=o({__name:`Basic`,setup(e){return(e,o)=>(i(),l(s(a),{content:`仅保存草稿，不发布`},{default:c(()=>[t(s(r),null,{default:c(()=>[...o[0]||=[n(`保存草稿`,-1)]]),_:1})]),_:1}))}}),d=e({default:()=>f}),f=u;export{d as n,f as t};

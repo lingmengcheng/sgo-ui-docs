@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Wi as t,ki as n,la as r,xi as i}from"./input-examples-tBa74XR2.js";import{t as a}from"./SgoImage-B__qjqA0.js";var o=n({__name:`Basic`,setup(e){return(e,n)=>(t(),i(r(a),{src:`./landscape-0.jpg`,alt:`日落时的群山`,width:`18rem`,height:`11rem`}))}}),s=e({default:()=>c}),c=o;export{s as n,c as t};

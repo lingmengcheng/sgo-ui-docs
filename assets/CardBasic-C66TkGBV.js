@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ei as t,Wi as n,ki as r,la as i,ta as a,xi as o}from"./input-examples-tBa74XR2.js";import{t as s}from"./SgoCard-Dc48tM7A.js";var c=r({__name:`CardBasic`,setup(e){return(e,r)=>(n(),o(i(s),null,{default:a(()=>[...r[0]||=[t(`本周的项目周报已生成，可以在工作区中查看。`,-1)]]),_:1}))}}),l=e({default:()=>u}),u=c;export{l as n,u as t};

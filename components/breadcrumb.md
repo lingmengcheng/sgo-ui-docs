@@ -5,7 +5,7 @@
 {
   "props": {
     "items": {
-      "type": "readonly { title: string; href?: string | undefined; key?: string | number | undefined; }[]",
+      "type": "readonly { title: string; href?: string | undefined; target?: string | undefined; key?: string | number | undefined; }[]",
       "required": true,
       "description": "从根到当前页面的路径。最后一项为当前页，不生成链接。"
     },
@@ -13,12 +13,31 @@
       "type": "string | undefined",
       "required": false,
       "description": "路径之间的分隔文本，对读屏隐藏。"
+    },
+    "maxItems": {
+      "type": "number | undefined",
+      "required": false,
+      "description": "收起时保留的路径项数量，至少两项，默认全部展示。"
+    },
+    "toggleLabels": {
+      "type": "readonly [string, string] | undefined",
+      "required": false,
+      "description": "展开和收起的无障碍名称，可传入应用翻译。"
+    },
+    "expanded": {
+      "type": "boolean | undefined",
+      "required": false,
+      "description": "长路径是否完整显示，支持 v-model:expanded。"
     }
   },
-  "events": [],
+  "events": [
+    "navigate",
+    "update:expanded"
+  ],
   "slots": [
+    "item",
     "separator",
-    "item"
+    "toggle"
   ],
   "members": []
 }
@@ -35,41 +54,78 @@
         "tag": "ol",
         "children": [
           {
-            "tag": "li",
+            "tag": "template",
             "children": [
               {
-                "tag": "span",
-                "aria-hidden": "true",
-                "condition": "index",
+                "tag": "li",
+                "condition": "index === 1 && clipped",
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "slot",
-                    "name": "separator"
+                    "tag": "span",
+                    "aria-hidden": "true",
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "separator"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "button",
+                    "bindings": {
+                      "aria-expanded": "expanded",
+                      "aria-label": "(toggleLabels ?? locale.breadcrumb ?? zhCN.breadcrumb!)[expanded ? 1 : 0]"
+                    },
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "toggle"
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "tag": "a",
-                "condition": "item.href && index<items.length-1",
+                "tag": "li",
+                "condition": "!index || expanded || !clipped || index > items.length - limit",
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "slot",
-                    "name": "item"
-                  }
-                ]
-              },
-              {
-                "tag": "span",
-                "bindings": {
-                  "aria-current": "index===items.length-1?'page':undefined"
-                },
-                "conditional": true,
-                "children": [
+                    "tag": "span",
+                    "aria-hidden": "true",
+                    "condition": "index",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "separator"
+                      }
+                    ]
+                  },
                   {
-                    "tag": "slot",
-                    "name": "item"
+                    "tag": "a",
+                    "condition": "item.href && index < items.length - 1",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "item"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "span",
+                    "bindings": {
+                      "aria-current": "index === items.length - 1 ? 'page' : undefined"
+                    },
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "item"
+                      }
+                    ]
                   }
                 ]
               }
@@ -93,9 +149,63 @@ import { SgoBreadcrumb } from 'sgo-ui'
 ## breadcrumb/Detail
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { SgoBreadcrumb } from 'sgo-ui'
+const path = ref([
+  { title: '设计空间', href: '#workspace' },
+  { title: '品牌资产', href: '#brand' },
+  { title: '春季画册', href: '#spring' },
+  { title: '封面定稿' },
+])
+const depth = ref(path.value.length)
+function navigate(_: unknown, index: number, event: MouseEvent) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  depth.value = index + 1
+}
 </script>
 <template>
-  <SgoBreadcrumb aria-label="文档位置" separator="›" :items="[{title:'首页',href:'#/overview'},{title:'组件文档',href:'#/button'},{title:'使用说明'}]" />
+  <section>
+    <SgoBreadcrumb aria-label="项目位置" :items="path.slice(0, depth)" @navigate="navigate">
+      <template #separator>›</template>
+      <template #item="{ item, current }"
+        ><strong v-if="current">{{ item.title }}</strong
+        ><template v-else>{{ item.title }}</template></template
+      >
+    </SgoBreadcrumb>
+    <button v-if="depth < path.length" @click="depth = path.length">返回封面定稿</button>
+  </section>
+</template>
+<style scoped>
+button {
+  font: inherit;
+  color: var(--sgo-color-primary-text);
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  margin-top: 1rem;
+}
+</style>
+```
+## breadcrumb/Overflow
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgoBreadcrumb } from 'sgo-ui'
+const expanded = ref(false)
+const items = ['工作空间', '内容中心', '产品摄影', '春夏系列', '外景', '日落原片'].map((title) => ({ title }))
+</script>
+<template>
+  <SgoBreadcrumb
+    v-model:expanded="expanded"
+    aria-label="文件夹层级"
+    :items="items"
+    :max-items="3"
+    :toggle-labels="['展开隐藏的 ' + (items.length - 3) + ' 层', '收起中间路径']"
+    separator="›"
+  >
+    <template #toggle="{ count, expanded: open }">{{ open ? '收起' : count + ' 层' }}</template>
+  </SgoBreadcrumb>
 </template>
 ```

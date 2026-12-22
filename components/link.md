@@ -37,7 +37,7 @@
     "underline": {
       "type": "boolean | \"hover\" | undefined",
       "required": false,
-      "description": "hover 同时响应键盘聚焦。"
+      "description": "默认不显示。设为 hover 时，鼠标悬停和键盘聚焦时显示下划线。"
     },
     "disabled": {
       "type": "boolean | undefined",
@@ -49,8 +49,8 @@
     "click"
   ],
   "slots": [
-    "prefix",
     "default",
+    "prefix",
     "suffix"
   ],
   "members": [

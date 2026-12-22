@@ -77,10 +77,10 @@
   },
   "events": [],
   "slots": [
+    "default",
     "dot",
     "time",
-    "title",
-    "default"
+    "title"
   ],
   "members": []
 }

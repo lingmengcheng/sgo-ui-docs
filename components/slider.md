@@ -206,7 +206,7 @@ import { SgoSlider } from 'sgo-ui'
 </script>
 
 <template>
-  <SgoSlider :model-value="50" :marks="{0:'低',50:'中',100:'高'}" show-tooltip aria-label="强度"/>
+  <SgoSlider :default-value="50" :marks="{0:'低',50:'中',100:'高'}" show-tooltip aria-label="强度"/>
 </template>
 ```
 ## slider/Precise
@@ -265,6 +265,6 @@ import { SgoSlider } from 'sgo-ui'
 </script>
 
 <template>
-  <SgoSlider show-tooltip vertical show-value :model-value="60" aria-label="音量"/>
+  <SgoSlider show-tooltip vertical show-value :default-value="60" aria-label="音量"/>
 </template>
 ```

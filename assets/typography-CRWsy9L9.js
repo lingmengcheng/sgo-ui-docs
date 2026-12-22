@@ -1,0 +1,1 @@
+function e(e,t){return t||(e?e===`secondary`?`var(--sgo-color-text-secondary)`:`var(--sgo-color-${e}-text)`:`inherit`)}export{e as t};

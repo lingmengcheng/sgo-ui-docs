@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Wi as t,ki as n,la as r,xi as i}from"./input-examples-tBa74XR2.js";import{t as a}from"./SgoSlider-yF3ZnyGE.js";var o=n({__name:`VerticalSlider`,setup(e){return(e,n)=>(t(),i(r(a),{"show-tooltip":``,vertical:``,"show-value":``,"default-value":60,"aria-label":`音量`}))}}),s=e({default:()=>c}),c=o;export{s as n,c as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ci as t,Di as n,Wi as r,Yn as i,gi as a,ki as o,la as s}from"./input-examples-tBa74XR2.js";var c=o({__name:`LoadingBasic`,setup(e){return(e,o)=>(r(),t(a,null,[n(s(i)),n(s(i),{text:`正在同步记录`}),n(s(i),{"show-text":!1,text:`正在读取数据`})],64))}}),l=e({default:()=>u}),u=c;export{l as n,u as t};

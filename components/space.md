@@ -104,3 +104,17 @@ import { SgoSpace } from 'sgo-ui'
   </SgoSpace>
 </template>
 ```
+## space/Vertical
+```vue
+<script setup lang="ts">
+import { SgoSpace } from 'sgo-ui'
+</script>
+
+<template>
+  <SgoSpace orientation="vertical">
+    <strong>品牌设计评审</strong>
+    <span>周三 14:00 – 15:30</span>
+    <span>三楼 · 海棠会议室</span>
+  </SgoSpace>
+</template>
+```

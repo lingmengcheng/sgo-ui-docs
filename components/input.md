@@ -175,13 +175,13 @@
     "update:modelValue"
   ],
   "slots": [
-    "prepend",
-    "prefix",
+    "append",
     "clear-icon",
-    "password-icon",
-    "suffix",
     "count",
-    "append"
+    "password-icon",
+    "prefix",
+    "prepend",
+    "suffix"
   ],
   "members": [
     "blur",

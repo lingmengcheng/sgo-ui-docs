@@ -92,11 +92,11 @@
     "visible-change"
   ],
   "slots": [
-    "prefix",
-    "suffix",
-    "error",
+    "default",
     "empty",
-    "default"
+    "error",
+    "prefix",
+    "suffix"
   ],
   "members": [
     "close",
@@ -151,60 +151,70 @@
       {
         "tag": "div",
         "class": "suggestions sgo-scroll-area",
-        "role": "listbox",
-        "bindings": {
-          "aria-busy": "busy"
-        },
+        "role": "presentation",
         "condition": "show",
         "conditional": true,
         "children": [
           {
-            "tag": "div",
-            "class": "state",
+            "tag": "QueryState",
             "condition": "busy",
-            "conditional": true,
-            "children": [
-              {
-                "tag": "SgoLoading"
-              }
-            ]
+            "conditional": true
           },
           {
-            "tag": "div",
-            "class": "state",
-            "role": "alert",
+            "tag": "QueryState",
             "condition": "failed",
             "conditional": true,
             "children": [
               {
-                "tag": "slot",
-                "name": "error"
+                "tag": "template",
+                "condition": "$slots.error",
+                "conditional": true,
+                "children": [
+                  {
+                    "tag": "slot",
+                    "name": "error"
+                  }
+                ]
               }
             ]
           },
           {
-            "tag": "div",
-            "class": "state",
-            "role": "status",
+            "tag": "QueryState",
             "condition": "!items.length",
             "conditional": true,
             "children": [
               {
-                "tag": "slot",
-                "name": "empty"
+                "tag": "template",
+                "condition": "$slots.empty",
+                "conditional": true,
+                "children": [
+                  {
+                    "tag": "slot",
+                    "name": "empty"
+                  }
+                ]
               }
             ]
           },
           {
             "tag": "div",
-            "role": "option",
+            "role": "listbox",
             "bindings": {
-              "aria-selected": "i === active",
-              "aria-disabled": "disabled(item)"
+              "aria-busy": "busy"
             },
             "children": [
               {
-                "tag": "slot"
+                "tag": "div",
+                "role": "option",
+                "bindings": {
+                  "aria-selected": "i === active",
+                  "aria-disabled": "disabled(item)"
+                },
+                "children": [
+                  {
+                    "tag": "slot"
+                  }
+                ]
               }
             ]
           }
@@ -273,21 +283,20 @@ let failOnce = true
 async function find(query: string, signal: AbortSignal) {
   await new Promise((resolve) => setTimeout(resolve, 400))
   signal.throwIfAborted()
-  if (query === '重试' && failOnce) {
+  if (failOnce) {
     failOnce = false
     throw new Error('模拟网络错误')
   }
-  return ['重试示例', '设计规范', '设计评审', '开发手册'].filter((item) => item.includes(query))
+  return ['界面设计', '春季文档整理', '功能测试'].filter((item) => item.includes(query))
 }
 </script>
 <template>
   <SgoAutocomplete
     :fetch-suggestions="find"
-    :min-length="1"
     :debounce="250"
-    placeholder="输入设计或开发"
-    aria-label="项目"
-    clearable
+    placeholder="输入项目名称"
+    aria-label="项目名称"
+    allow-clear
   />
 </template>
 ```

@@ -86,9 +86,9 @@
     "update:checked"
   ],
   "slots": [
-    "icon",
+    "close-icon",
     "default",
-    "close-icon"
+    "icon"
   ],
   "members": []
 }

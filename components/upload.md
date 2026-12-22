@@ -124,10 +124,10 @@
     "update:modelValue"
   ],
   "slots": [
-    "trigger",
     "actions",
+    "file",
     "tip",
-    "file"
+    "trigger"
   ],
   "members": [
     "abort",

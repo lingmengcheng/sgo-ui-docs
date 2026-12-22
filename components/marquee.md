@@ -98,6 +98,9 @@
       {
         "tag": "div",
         "class": "sgo-marquee__viewport",
+        "bindings": {
+          "tabindex": "!moving && canMove ? 0 : undefined"
+        },
         "children": [
           {
             "tag": "div",
@@ -236,7 +239,7 @@ const paused = ref(false)
 <template>
   <div class="stack">
     <SgoMarquee v-model:paused="paused" :speed="speed" :controls="false" :pause-on-hover="false">
-      物流动态 · 货物已从杭州发出，预计今天 18:00 送达。
+      物流动态 · 货物已从杭州发出，11:00 18:00 送达。
     </SgoMarquee>
     <div class="tools">
       <SgoSlider v-model="speed" :min="10" :max="160" :step="10" width="12rem" aria-label="滚动速度" />

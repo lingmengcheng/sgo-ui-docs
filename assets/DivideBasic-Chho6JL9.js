@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ci as t,Di as n,Ei as r,Wi as i,ki as a,la as o}from"./input-examples-tBa74XR2.js";import{t as s}from"./SgoDivider-BMfrREpx.js";var c={style:{width:`100%`}},l=a({__name:`DivideBasic`,setup(e){return(e,a)=>(i(),t(`div`,c,[a[0]||=r(`基本信息`,-1),n(o(s)),a[1]||=r(`联系方式`,-1)]))}}),u=e({default:()=>d}),d=l;export{u as n,d as t};

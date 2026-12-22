@@ -14,6 +14,26 @@
       "required": false,
       "description": "绕行一周的毫秒数，非正数时静止。"
     },
+    "startAngle": {
+      "type": "number | undefined",
+      "required": false,
+      "description": "高亮中心的起始角度，顶部为 0 度，顺时针增加。"
+    },
+    "reverse": {
+      "type": "boolean | undefined",
+      "required": false,
+      "description": "逆时针绕行，默认顺时针。"
+    },
+    "length": {
+      "type": "number | undefined",
+      "required": false,
+      "description": "光带覆盖的角度，限制在 1 到 360 度。"
+    },
+    "thickness": {
+      "type": "number | undefined",
+      "required": false,
+      "description": "光带厚度，单位 px，最小为 1。"
+    },
     "paused": {
       "type": "boolean | undefined",
       "required": false,
@@ -63,4 +83,37 @@ const paused = ref(false)
     <SgoButton @click="paused = !paused">{{ paused ? '继续流光' : '暂停流光' }}</SgoButton>
   </SgoBorderBeam>
 </template>
+```
+## border-beam/Motion
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgoBorderBeam, SgoButton } from 'sgo-ui'
+
+const duration = ref(4000)
+const startAngle = ref(90)
+const reverse = ref(false)
+</script>
+
+<template>
+  <div class="controls">
+    <SgoBorderBeam :duration="duration" :start-angle="startAngle" :reverse="reverse"
+      :thickness="3" :length="70" style="padding: 20px">
+      正在同步项目资料
+    </SgoBorderBeam>
+    <label>每圈 {{ duration }} 毫秒
+      <input v-model.number="duration" type="range" min="0" max="8000" step="500" />
+    </label>
+    <label>起点 {{ startAngle }}°
+      <input v-model.number="startAngle" type="range" min="0" max="360" step="15" />
+    </label>
+    <SgoButton @click="reverse = !reverse">{{ reverse ? '切换为顺时针' : '切换为逆时针' }}</SgoButton>
+  </div>
+</template>
+
+<style scoped>
+.controls{display:grid;gap:var(--sgo-spacing-lg);width:min(100%,24rem)}
+label{display:grid;gap:var(--sgo-spacing-xs)}
+input{accent-color:var(--sgo-color-primary);width:100%;margin:0}
+</style>
 ```

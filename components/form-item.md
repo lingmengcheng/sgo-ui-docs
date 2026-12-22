@@ -102,10 +102,10 @@
   },
   "events": [],
   "slots": [
-    "label",
     "default",
     "error",
-    "help"
+    "help",
+    "label"
   ],
   "members": [
     "clearValidate",
@@ -176,7 +176,7 @@
             "conditional": true,
             "children": [
               {
-                "tag": "LoaderCircle",
+                "tag": "Spinner",
                 "condition": "status === 'validating'",
                 "conditional": true
               },
@@ -351,7 +351,7 @@ const data = ref({ name: '' })
         <span class="label-row">
           <span>别名</span>
           <SgoTooltip content="仅对团队成员可见">
-            <span class="hint" tabindex="0" aria-label="别名可见范围" @click.stop.prevent>
+            <span class="hint" role="img" tabindex="0" aria-label="别名可见范围" @click.stop.prevent>
               <CircleQuestionMark size="1em" aria-hidden="true" />
             </span>
           </SgoTooltip>

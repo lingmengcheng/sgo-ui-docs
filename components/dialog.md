@@ -120,9 +120,9 @@
     "update:open"
   ],
   "slots": [
-    "header",
     "default",
-    "footer"
+    "footer",
+    "header"
   ],
   "members": [
     "close"
@@ -202,6 +202,10 @@ async function check(reason: string) {
   saving.value = true
   await new Promise((resolve) => setTimeout(resolve, 1000))
   saving.value = false
+  if (name === '运营组') {
+    error.value = '名称已被使用，请换一个名称'
+    return false
+  }
   saved.value = name
   return true
 }
@@ -214,6 +218,7 @@ async function check(reason: string) {
   >
   <output>{{ saved }}</output>
   <SgoDialog v-model="visible" title="修改名称" footer confirm-text="保存" :before-close="check">
+    <p>团队名称不能重复。输入「运营组」可预览重名提示。</p>
     <SgoInput
       v-model="draft"
       aria-label="名称"
@@ -230,18 +235,34 @@ async function check(reason: string) {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { SgoDialog, SgoButton } from 'sgo-ui'
+
 const visible = ref(false)
+const rules = [
+  ['文件格式', '上传 UTF-8 编码的 CSV 文件。第一行保留模板中的列名，每行填写一位成员。'],
+  ['成员姓名', '姓名为必填项，导入时会自动去除首尾空格。'],
+  ['登录邮箱', '每位成员使用独立邮箱。同一邮箱出现多次时，请先合并重复记录。'],
+  ['所属部门', '使用完整部门路径，例如「设计部 / 品牌组」。请提前创建对应部门。'],
+  ['访问权限', '未指定角色的成员将以访客身份加入。管理员权限需要单独授予。'],
+  ['错误处理', '校验失败的行不会写入通讯录。下载错误清单，修正后重新上传这些行。'],
+]
 </script>
 
 <template>
-  <SgoButton @click="visible = true">查看说明</SgoButton>
-  <SgoDialog v-model="visible" title="使用说明" :close-on-click-modal="false">
-    <p v-for="n in 40" :key="n">第 {{ n }} 条 · 内容仅限团队内部使用。</p>
-    <template #footer="{ close }"
-      ><SgoButton variant="outlined" color="primary" @click="close('confirm')">我知道了</SgoButton></template
-    >
+  <SgoButton @click="visible = true">查看导入规则</SgoButton>
+  <SgoDialog v-model="visible" title="成员导入规则" :height="360" :close-on-click-modal="false">
+    <section v-for="[title, text] in rules" :key="title">
+      <strong>{{ title }}</strong>
+      <p>{{ text }}</p>
+    </section>
+    <template #footer="{ close }">
+      <SgoButton type="primary" @click="close('confirm')">我知道了</SgoButton>
+    </template>
   </SgoDialog>
 </template>
+
+<style scoped>
+p { margin: 4px 0 16px; color: var(--sgo-color-text-secondary) }
+</style>
 ```
 ## dialog/DialogNested
 ```vue

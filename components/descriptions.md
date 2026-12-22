@@ -42,10 +42,10 @@
   },
   "events": [],
   "slots": [
-    "title",
+    "content",
     "extra",
     "label",
-    "content"
+    "title"
   ],
   "members": []
 }
@@ -130,6 +130,6 @@ import { SgoDescriptions } from 'sgo-ui'
 import { SgoDescriptions } from 'sgo-ui'
 </script>
 <template>
-  <SgoDescriptions bordered layout="vertical" :column="2" :items="[{label:'订单',children:'SG-1024'},{label:'物流单号',children:null},{label:'收货地址',children:'上海市徐汇区漕溪北路',span:2}]" />
+  <SgoDescriptions bordered layout="vertical" :column="2" :items="[{label:'记录',children:'SG-1024'},{label:'回放链接',children:null},{label:'项目地点',children:'上海市徐汇区漕溪北路',span:2}]" />
 </template>
 ```

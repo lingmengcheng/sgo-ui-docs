@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ei as t,Wi as n,ki as r,la as i,ta as a,xi as o}from"./input-examples-tBa74XR2.js";import{t as s}from"./SgoBorderBeam-vH4KyEpZ.js";var c=r({__name:`Basic`,setup(e){return(e,r)=>(n(),o(i(s),{style:{padding:`16px`}},{default:a(()=>[...r[0]||=[t(`本周精选 · 设计系统更新`,-1)]]),_:1}))}}),l=e({default:()=>u}),u=c;export{l as n,u as t};

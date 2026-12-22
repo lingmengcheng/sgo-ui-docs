@@ -172,10 +172,10 @@
     "update:options"
   ],
   "slots": [
-    "icon",
-    "default",
     "actions",
-    "empty"
+    "default",
+    "empty",
+    "icon"
   ],
   "members": [
     "collapseAll",
@@ -322,15 +322,20 @@
         "conditional": true
       },
       {
-        "tag": "div",
-        "class": "tree-empty",
-        "role": "status",
+        "tag": "QueryState",
         "condition": "!rows.length",
         "conditional": true,
         "children": [
           {
-            "tag": "slot",
-            "name": "empty"
+            "tag": "template",
+            "condition": "$slots.empty",
+            "conditional": true,
+            "children": [
+              {
+                "tag": "slot",
+                "name": "empty"
+              }
+            ]
           }
         ]
       }

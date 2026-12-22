@@ -27,7 +27,7 @@
     "hoverable": {
       "type": "boolean | undefined",
       "required": false,
-      "description": "悬停或内部获得焦点时提升卡片，常驻阴影优先。"
+      "description": "悬停或键盘聚焦时轻抬卡片，加载和减少动态效果时保持静止。"
     },
     "divided": {
       "type": "boolean | undefined",
@@ -40,7 +40,7 @@
       "description": "控制阴影常显、悬浮显示或隐藏。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "标记等待状态，完成后由调用方恢复。"
     },
@@ -77,14 +77,15 @@
   },
   "events": [],
   "slots": [
+    "actions",
     "cover",
-    "header",
+    "default",
     "description",
     "extra",
-    "default",
+    "footer",
+    "header",
     "loading",
-    "actions",
-    "footer"
+    "loadingIcon"
   ],
   "members": []
 }
@@ -96,6 +97,9 @@
   {
     "tag": "div",
     "class": "sgo-card",
+    "bindings": {
+      "aria-busy": "isLoading || undefined"
+    },
     "children": [
       {
         "tag": "div",
@@ -165,7 +169,7 @@
         "tag": "div",
         "class": "sgo-card__body",
         "bindings": {
-          "aria-busy": "loading || undefined"
+          "aria-busy": "isLoading || undefined"
         },
         "children": [
           {
@@ -180,7 +184,7 @@
           {
             "tag": "div",
             "class": "sgo-card__loading",
-            "condition": "loading",
+            "condition": "showLoading",
             "conditional": true,
             "children": [
               {
@@ -188,7 +192,20 @@
                 "name": "loading",
                 "children": [
                   {
-                    "tag": "SgoLoading"
+                    "tag": "SgoLoading",
+                    "children": [
+                      {
+                        "tag": "template",
+                        "condition": "$slots.loadingIcon",
+                        "conditional": true,
+                        "children": [
+                          {
+                            "tag": "slot",
+                            "name": "loadingIcon"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               }
@@ -330,6 +347,37 @@ import { SgoCard, SgoTag } from 'sgo-ui'
   width: 100%;
   max-width: 42rem;
 }
+</style>
+```
+## card/CardMotion
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgoCard, SgoSwitch } from 'sgo-ui'
+const loading = ref(false)
+const selected = ref('')
+const items = [
+  ['项目概览', '轻抬', ''],
+  ['作品集', '微缩放', 'sgo-hover-zoom'],
+  ['更新记录', '水平移动', 'sgo-hover-nudge'],
+]
+</script>
+<template>
+  <SgoSwitch v-model="loading">模拟加载</SgoSwitch>
+  <div class="entries">
+    <SgoCard v-for="[title,effect,motion] in items" :key="title" :hoverable="!motion"
+      :class="motion" :loading="loading" :padding="18">
+      <small>{{ effect }}</small>
+      <button type="button" @click="selected=title">{{ title }} <span aria-hidden="true">→</span></button>
+    </SgoCard>
+  </div>
+  <output aria-live="polite">{{ selected ? '已选择 '+selected : '请选择入口' }}</output>
+</template>
+<style scoped>
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1rem;width:100%;padding:.5rem}
+small{color:var(--sgo-color-text-secondary)}
+button{display:flex;justify-content:space-between;width:100%;margin-top:.5rem;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+span{color:var(--sgo-color-primary-text)}
 </style>
 ```
 ## card/CardRefresh

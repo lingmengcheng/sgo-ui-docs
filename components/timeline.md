@@ -67,12 +67,12 @@
   },
   "events": [],
   "slots": [
-    "pending",
-    "dot",
-    "time",
-    "title",
     "default",
-    "empty"
+    "dot",
+    "empty",
+    "pending",
+    "time",
+    "title"
   ],
   "members": []
 }
@@ -337,15 +337,15 @@ import { SgoTimeline, SgoTimelineItem } from 'sgo-ui'
 import { SgoTimeline, SgoSwitch } from 'sgo-ui'
 import { ref } from 'vue'
 const items = [
-  { id: 1, time: '08:20', title: '包裹已揽收', content: '上海 · 徐汇营业点' },
-  { id: 2, time: '11:45', title: '已到达分拨中心', content: '上海 · 虹桥分拨中心' },
-  { id: 3, time: '15:10', title: '正在派送', content: '预计 18:00 前送达', status: 'success' },
+  { id: 1, time: '08:20', title: '成员签到', content: '设计组' },
+  { id: 2, time: '11:45', title: '检查完成', content: '文档与附件齐全' },
+  { id: 3, time: '15:10', title: '正式开始', content: '界面设计', status: 'success' },
 ] as const
 const reverse = ref(true)
 </script>
 <template>
   <SgoSwitch v-model="reverse">最新在前</SgoSwitch>
-  <SgoTimeline :items="items" :reverse="reverse" aria-label="物流记录" time-position="opposite" title-span="7em" variant="outlined" />
+  <SgoTimeline :items="items" :reverse="reverse" aria-label="项目记录" time-position="opposite" title-span="7em" variant="outlined" />
 </template>
 ```
 ## timeline/TimeMode

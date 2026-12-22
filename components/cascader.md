@@ -25,7 +25,7 @@
       "description": "初始选择或输入内容，仅在初始化且未提供模型值时使用。"
     },
     "loading": {
-      "type": "boolean | undefined",
+      "type": "Loading | undefined",
       "required": false,
       "description": "远程加载选项时保留当前选择并显示加载反馈。"
     },
@@ -169,16 +169,17 @@
     "update:open"
   ],
   "slots": [
-    "suffix",
-    "search",
-    "label",
-    "tag",
     "collapse",
-    "header",
-    "panel",
-    "option",
     "empty",
-    "footer"
+    "footer",
+    "header",
+    "label",
+    "loadingIcon",
+    "option",
+    "panel",
+    "search",
+    "suffix",
+    "tag"
   ],
   "members": [
     "clear",
@@ -268,6 +269,8 @@
       },
       {
         "tag": "template",
+        "condition": "$slots.panel || columns[0]?.length || !loading",
+        "conditional": true,
         "children": [
           {
             "tag": "slot",
@@ -316,10 +319,16 @@
                             ]
                           },
                           {
-                            "tag": "Spinner",
-                            "class": "sgo-select__loading",
+                            "tag": "slot",
+                            "name": "loadingIcon",
                             "condition": "pending.has(r.node.value)",
-                            "conditional": true
+                            "conditional": true,
+                            "children": [
+                              {
+                                "tag": "Spinner",
+                                "class": "sgo-select__loading"
+                              }
+                            ]
                           },
                           {
                             "tag": "RotateCw",
@@ -347,13 +356,20 @@
                 ]
               },
               {
-                "tag": "div",
-                "role": "status",
+                "tag": "QueryState",
+                "condition": "!loading",
                 "conditional": true,
                 "children": [
                   {
-                    "tag": "slot",
-                    "name": "empty"
+                    "tag": "template",
+                    "condition": "$slots.empty",
+                    "conditional": true,
+                    "children": [
+                      {
+                        "tag": "slot",
+                        "name": "empty"
+                      }
+                    ]
                   }
                 ]
               }
@@ -371,6 +387,17 @@
             "name": "footer"
           }
         ]
+      },
+      {
+        "tag": "template",
+        "condition": "$slots.loadingIcon",
+        "conditional": true,
+        "children": [
+          {
+            "tag": "slot",
+            "name": "loadingIcon"
+          }
+        ]
       }
     ]
   }
@@ -384,7 +411,7 @@ const nodes=[{label:'华东',value:1,children:[{label:'上海',value:2},{label:'
 </script>
 
 <template>
-  <SgoCascader aria-label="配送范围" :options="nodes" multiple :max-tag-count="1" searchable show-select-all clearable placeholder="选择配送范围"/>
+  <SgoCascader aria-label="开始区域" :options="nodes" multiple :max-tag-count="1" searchable show-select-all clearable placeholder="选择开始区域"/>
 </template>
 ```
 ## cascader/Cascader
@@ -503,7 +530,7 @@ const options = [
 </script>
 
 <template>
-  <SgoCascader :options="options" show-search allow-clear placeholder="搜索省份或城市" aria-label="配送城市" />
+  <SgoCascader :options="options" show-search allow-clear placeholder="搜索省份或城市" aria-label="开始城市" />
 </template>
 ```
 ## cascader/StrictPath

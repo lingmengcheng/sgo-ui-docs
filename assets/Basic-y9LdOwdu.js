@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ei as t,Wi as n,ki as r,la as i,ta as a,xi as o}from"./input-examples-tBa74XR2.js";import{t as s}from"./SgoUpload-mYVkaxCg.js";var c=r({__name:`Basic`,setup(e){return(e,r)=>(n(),o(i(s),{multiple:``,"auto-upload":!1},{tip:a(()=>[...r[0]||=[t(`文件仅保留在本地`,-1)]]),_:1}))}}),l=e({default:()=>u}),u=c;export{l as n,u as t};

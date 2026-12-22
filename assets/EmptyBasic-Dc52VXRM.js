@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{Ci as t,Di as n,Nr as r,Wi as i,ki as a,la as o}from"./input-examples-tBa74XR2.js";import{A as s}from"./table-examples-CRHDOZkG.js";var c={class:`list`},l=a({__name:`EmptyBasic`,setup(e){return(e,r)=>(i(),t(`div`,c,[n(o(s))]))}}),u=e({default:()=>d}),d=r(l,[[`__scopeId`,`data-v-ee446510`]]);export{u as n,d as t};

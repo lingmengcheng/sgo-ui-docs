@@ -223,7 +223,7 @@ const action = ref('选择操作')
 </script>
 
 <template>
-  <SgoDropdown :items="items" label="项目操作" @select="(_, item) => (action = item.label)">
+  <SgoDropdown :items="items" label="更多操作" @select="(_, item) => (action = item.label)">
     更多操作
     <template #item="{ item }">
       <span class="item-copy"><span>{{ item.label }}</span><small v-if="item.value === 'delete'">删除后无法撤销</small></span>
